@@ -1,0 +1,399 @@
+{
+  "nav": {
+    "services": "Services",
+    "about": "About",
+    "portfolio": "Portfolio",
+    "process": "Process",
+    "contact": "Contact",
+    "quote": "Request a Quote",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "ai": "AI"
+  },
+  "hero": {
+    "title": "Let's build a digital presence that reflects you",
+    "desc": "webdegital designs modern, high-performance websites and integrates the AI tools that move your business forward.",
+    "types": [
+      "Showcase Websites",
+      "Portfolios",
+      "Landing pages",
+      "E-commerce Websites",
+      "Corporate Websites",
+      "AI tools"
+    ]
+  },
+  "services": {
+    "title": "Our services",
+    "items": [
+      {
+        "title": "Web design and development",
+        "desc": "Showcase sites, portfolios, landing pages and online stores: modern, elegant, high-performance websites designed around your business."
+      },
+      {
+        "title": "AI tools integration",
+        "desc": "Assistants, automation, content: we choose the AI tools that are useful to your business and connect them to your website and the way you work."
+      },
+      {
+        "title": "Digital advertising (Ads)",
+        "desc": "Reach your target customers precisely on Google and social media. We manage your advertising campaigns from A to Z."
+      },
+      {
+        "title": "Search engine optimization (SEO)",
+        "desc": "Improve your ranking on Google and attract qualified traffic sustainably. We optimize technical structure and content."
+      },
+      {
+        "title": "Security and maintenance",
+        "desc": "Your website is a valuable asset. We ensure its continuous protection against threats and perform critical updates."
+      },
+      {
+        "title": "Web application development",
+        "desc": "We transform your business processes and innovative ideas into custom web applications. High-performance, secure, and scalable tools."
+      }
+    ],
+    "estimate": "Estimate the price of my project"
+  },
+  "ai": {
+    "title": "A new vision for your business, with AI",
+    "desc": "We start from your daily work: what takes time, what gets repeated, what gets lost. Then we integrate AI tools where they are truly useful.",
+    "today": "Today",
+    "after": "With AI",
+    "cta": "Talk about your business",
+    "cases": [
+      {
+        "name": "Answering customers",
+        "today": "Messages come in on evenings and weekends. Replies wait until the next day.",
+        "after": "An assistant on your website or WhatsApp answers common questions and passes important requests to you."
+      },
+      {
+        "name": "Handling requests",
+        "today": "Every request is copied by hand, from an email to a spreadsheet, then to a quote.",
+        "after": "Requests are sorted, summarized and saved automatically. All you have to do is approve them."
+      },
+      {
+        "name": "Creating content",
+        "today": "Copy, product pages and posts always come after everything else.",
+        "after": "AI prepares a first draft in your tone. Your team reviews, adjusts and publishes."
+      },
+      {
+        "name": "Tracking your business",
+        "today": "The numbers are scattered across several files and nobody has time to read them.",
+        "after": "One clear summary brings your numbers together and flags what needs your attention."
+      }
+    ]
+  },
+  "about": {
+    "title": "An agency that designs sites that are useful, not just beautiful.",
+    "desc": "webdegital is a digital agency specialized in creating modern websites and digital solutions. Our goal: to help businesses, entrepreneurs, and professionals develop a clear and effective online presence.",
+    "desc2": "We combine design, simplicity, and technology to create digital experiences tailored to the needs of each project."
+  },
+  "why": {
+    "title": "Your project deserves more than just a website",
+    "items": [
+      {
+        "title": "Design",
+        "desc": "Elegant interfaces aligned with your brand identity."
+      },
+      {
+        "title": "Performance",
+        "desc": "Fast, optimized, and reliable websites on all devices."
+      },
+      {
+        "title": "Simplicity",
+        "desc": "Clear, frictionless navigation that gets straight to the point."
+      },
+      {
+        "title": "Experience",
+        "desc": "A user journey crafted to convince your visitors."
+      },
+      {
+        "title": "Customized Solutions",
+        "desc": "Every project is designed according to your real needs and goals."
+      },
+      {
+        "title": "Support",
+        "desc": "Personalized guidance from initial discussion to launch."
+      }
+    ]
+  },
+  "work": {
+    "title": "Our work",
+    "subtitle": "This section is being prepared. Our projects will be shown here very soon.",
+    "soon": "Project coming soon",
+    "view": "View project",
+    "cta": "Discuss your project"
+  },
+  "process": {
+    "title": "A simple, transparent and controlled process.",
+    "subtitle": "Four clear steps to transform your idea into a successful digital project.",
+    "steps": [
+      {
+        "title": "Discovery",
+        "desc": "We discuss your project, your needs, and your goals."
+      },
+      {
+        "title": "Design",
+        "desc": "We define the structure, user experience, and visual design."
+      },
+      {
+        "title": "Development",
+        "desc": "We transform your idea into a modern and functional web solution."
+      },
+      {
+        "title": "Delivery",
+        "desc": "Your site is finalized, optimized, and ready to go live."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's talk about your project",
+    "subtitle": "Have an idea, a project, or simply a question? Contact us.",
+    "form": {
+      "name": "Full Name",
+      "name_ph": "Your name",
+      "email": "Email",
+      "email_ph": "you@example.com",
+      "phone": "Phone",
+      "phone_ph": "+212 6 00 00 00 00",
+      "project": "Project Type",
+      "budget": "Estimated Budget",
+      "optional": "(Optional)",
+      "select_budget": "Select a budget range",
+      "message": "Message",
+      "message_ph": "Describe your project in a few lines...",
+      "submit": "Send my request",
+      "submitting": "Sending...",
+      "projects": [
+        "Showcase Website",
+        "Portfolio Website",
+        "Landing page",
+        "Corporate Website",
+        "Website Redesign",
+        "AI tools integration",
+        "Other Digital Solution"
+      ],
+      "budgets": [
+        "Under 5,000 MAD",
+        "5,000 MAD - 15,000 MAD",
+        "15,000 MAD - 30,000 MAD",
+        "Over 30,000 MAD",
+        "To be discussed"
+      ]
+    },
+    "info": {
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "errors": {
+      "name": "Please provide your full name.",
+      "email": "Invalid email address.",
+      "project": "Please select a project type.",
+      "message": "Your message must contain at least 10 characters."
+    }
+  },
+  "footer": {
+    "desc": "Website creation and digital solutions to grow your online presence.",
+    "rights": "All rights reserved."
+  },
+  "whatsapp_message": "Hello webdegital, I would like to discuss a digital project.",
+  "ui": {
+    "city": "Casablanca",
+    "globe": "Interactive globe: drag to rotate it",
+    "mobile": "Mobile",
+    "tablet": "Tablet",
+    "desktop": "Desktop",
+    "width": "Screen width",
+    "lang": "Language",
+    "top": "Back to top",
+    "whatsapp": "Chat on WhatsApp",
+    "sent": "Your request has been sent. We will contact you as soon as possible.",
+    "failed": "Your request was not sent. Try again, or write to us on WhatsApp.",
+    "by_email": "Send by email",
+    "prefilled": "Your request is already filled in. Add your name and email, then send."
+  },
+  "chat": {
+    "title": "webdegital assistant",
+    "subtitle": "Automatic replies",
+    "thinking": "Looking for the answer…",
+    "open": "Open the assistant",
+    "close": "Close the assistant",
+    "send": "Send",
+    "placeholder": "Type your question",
+    "need_placeholder": "Describe what you need",
+    "cancel": "Cancel",
+    "whatsapp": "Continue on WhatsApp",
+    "send_whatsapp": "Send on WhatsApp",
+    "try_it": "Try our assistant",
+    "menu": {
+      "services": "Your services",
+      "ai": "AI for my business",
+      "price": "How much does it cost?",
+      "quote": "Prepare a quote",
+      "contact": "Contact you"
+    },
+    "hello": "Hello! I answer your questions about webdegital and can prepare your quote request. What are you looking for?",
+    "services": "Here is what we do. Choose a service to learn more.",
+    "offer_quote": "Would you like to prepare a quote?",
+    "price": "The price depends on your project: type of site, number of pages, features. The estimator gives you a range, or I can prepare your quote request.",
+    "delay": "Timing depends on the size of the project. The team gives you a date after reviewing your needs. I can prepare your request.",
+    "robot": "I am an automatic assistant. I answer using webdegital's information. To talk to a person, use WhatsApp or the phone.",
+    "thanks": "You're welcome! Do you have another question?",
+    "contact": "You can reach the team here:",
+    "unknown": "I don't have the answer to that question. The team can reply on WhatsApp, or choose a topic below.",
+    "ask_type": "Great. What type of project do you have in mind?",
+    "ask_need": "Describe what you need in a sentence or two.",
+    "ask_budget": "What budget do you have in mind?",
+    "summary": "Your request is ready. Check it, then send it to the team:",
+    "cancelled": "OK, I cancelled the request. What would you like to know?",
+    "estimate": "Estimate the price"
+  },
+  "diagnostic": {
+    "title": "Where can AI help you?",
+    "desc": "Answer five questions about your daily work and see where to start.",
+    "progress": "Question {n} of {total}",
+    "back": "Previous question",
+    "restart": "Start again",
+    "send": "Discuss on WhatsApp",
+    "result": "Based on your answers, start here:",
+    "result_none": "AI is not your priority right now.",
+    "none_desc": "Your answers show an organization that works well. If you have a specific need in mind, let's talk about it.",
+    "questions": [
+      {
+        "text": "How many customer messages do you receive per day?",
+        "answers": [
+          "Fewer than 10",
+          "Between 10 and 50",
+          "More than 50"
+        ]
+      },
+      {
+        "text": "Do customers write to you outside working hours?",
+        "answers": [
+          "Rarely",
+          "Often",
+          "Every day"
+        ]
+      },
+      {
+        "text": "How do you record requests?",
+        "answers": [
+          "Software takes care of it",
+          "By hand, in a spreadsheet",
+          "In a notebook or from memory"
+        ]
+      },
+      {
+        "text": "Do you publish content as often as you want?",
+        "answers": [
+          "Yes",
+          "Not always",
+          "Almost never"
+        ]
+      },
+      {
+        "text": "Where are your numbers?",
+        "answers": [
+          "In a single dashboard",
+          "In several files",
+          "I don't really track them"
+        ]
+      }
+    ]
+  },
+  "simulator": {
+    "title": "Estimate the price of your project",
+    "desc": "Choose what you need and the range updates.",
+    "type": "Project type",
+    "pages": "Number of pages",
+    "options": "Options",
+    "estimate": "Estimate",
+    "currency": "MAD",
+    "types": {
+      "landing": "Landing page",
+      "vitrine": "Showcase website",
+      "entreprise": "Corporate website",
+      "ecommerce": "Online store",
+      "application": "Web application"
+    },
+    "option_names": {
+      "languages": "Several languages",
+      "booking": "Online booking",
+      "payment": "Online payment",
+      "seo": "Search optimization (SEO)",
+      "ai": "AI tools"
+    },
+    "note": "This range is indicative. The final quote is prepared after a conversation.",
+    "example": "Example prices, for demonstration.",
+    "send": "Send on WhatsApp"
+  },
+  "trades": {
+    "title": "Choose your business, then change the screen size.",
+    "label": "Your business",
+    "ai": "And with AI:",
+    "items": [
+      {
+        "name": "Restaurant",
+        "title": "A table for tonight?",
+        "text": "Menu, opening hours and booking in one place.",
+        "cta": "Book a table",
+        "cards": [
+          "Menu",
+          "Booking",
+          "Delivery"
+        ],
+        "ai": "an assistant takes bookings on WhatsApp, even after closing time."
+      },
+      {
+        "name": "Clinic",
+        "title": "Book your appointment online",
+        "text": "Choose a doctor, a day and a time.",
+        "cta": "Choose a time",
+        "cards": [
+          "Doctors",
+          "Specialties",
+          "Directions"
+        ],
+        "ai": "appointment reminders are sent automatically."
+      },
+      {
+        "name": "Real estate",
+        "title": "Find your next home",
+        "text": "Search by city, price and size.",
+        "cta": "View properties",
+        "cards": [
+          "For sale",
+          "For rent",
+          "Visits"
+        ],
+        "ai": "requests are sorted and each client receives the properties that suit them."
+      },
+      {
+        "name": "School",
+        "title": "Enrollment is open",
+        "text": "Programs, dates and application online.",
+        "cta": "Enroll my child",
+        "cards": [
+          "Programs",
+          "Enrollment",
+          "Parents"
+        ],
+        "ai": "an assistant answers parents about schedules and enrollment."
+      },
+      {
+        "name": "Store",
+        "title": "The new collection is here",
+        "text": "Order online and track your delivery.",
+        "cta": "See the collection",
+        "cards": [
+          "New in",
+          "Offers",
+          "Delivery"
+        ],
+        "ai": "product pages are prepared for you, all you do is approve them."
+      }
+    ]
+  },
+  "clients": {
+    "title": "They trust us",
+    "subtitle": "Moroccan businesses that trusted webdegital with their online presence."
+  }
+}

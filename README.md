@@ -1,29 +1,22 @@
-# Welcome to your Lovable project
+# webdegital
 
-This project was built with [Lovable](https://lovable.dev).
+Site de l'agence (React + Vite, sans backend).
 
-## Build with Lovable
+- `npm install` puis `npm run dev` : http://localhost:5173
+- `npm run build` : site prêt à héberger dans `dist/`
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+À modifier :
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- Réalisations : `src/data/projects.js`
+- Téléphone, email, WhatsApp, envoi du formulaire : `src/data/site.js`
+- Textes : `src/i18n/fr.json`, `en.json`, `ar.json`
+- Couleurs : début de `src/styles.css`
 
-## Development
+## Assistant
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Réponses automatiques, sans serveur : textes dans `chat` (`src/i18n/*.json`), mots reconnus dans `src/data/chat-intents.js`.
+Pour un vrai modèle d'IA, il faut un petit serveur qui garde la clé d'API ; ne jamais la mettre dans ce code.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Simulateur de prix
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Les prix de `src/data/pricing.js` sont des exemples. Mettre les vrais prix, puis `EXAMPLE_PRICES = false`.
