@@ -502,5 +502,44 @@ fieldset { border: 0; padding: 0; }
 @keyframes sv-climb { from { transform: translateY(204px); } }
 @keyframes sv-tick { from { transform: scale(0); } }
 @keyframes sv-blink { 50% { opacity: .25; } }
+.sv-mob { position: relative; height: 470px; border-radius: 20px; overflow: hidden; background: #f6f7fb; color: #12203f; }
+.sv-notif { position: absolute; z-index: 2; top: 10px; left: 10px; right: 10px; padding: 10px 12px; border-radius: 14px; background: #fffffff2; box-shadow: 0 8px 20px -8px #0005; font-size: 12px; animation: sv-drop 3.6s ease-in-out 1s infinite both; }
+.sv-notif b { display: block; font-size: 11px; color: #5f6368; }
+.sv-mob-head { display: flex; justify-content: space-between; align-items: center; padding: 26px 16px 10px; font-size: 18px; }
+.sv-mob-head span { padding: 5px 10px; border-radius: 999px; background: #12203f; color: #fff; font-size: 11px; font-weight: 600; }
+.sv-mob-search { margin: 0 16px; padding: 10px 14px; border-radius: 12px; background: #fff; color: #80868b; }
+.sv-prods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 16px; }
+.sv-prod { padding: 8px; border-radius: 12px; background: #fff; color: #5f6368; font-size: 12px; }
+.sv-prod i { display: block; height: 90px; margin-bottom: 8px; border-radius: 8px; }
+.sv-prod b { display: block; color: #12203f; font-size: 13px; }
+.sv-tabs { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 12px 8px 16px; background: #fff; border-top: 1px solid #eceff3; font-size: 11px; color: #80868b; }
+.sv-tabs .on { color: #12203f; font-weight: 700; }
+.sv-stock { padding: 16px 20px; }
+.sv-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+.sv-kpis div { padding: 10px 12px; border-radius: 10px; background: #f1f4fb; }
+.sv-kpis small { font-size: 11px; color: #5f6368; }
+.sv-kpis b { font: 700 20px/1.2 var(--display); }
+.sv-kpis .alert { background: #fce8e6; color: #b3261e; }
+.sv-item { display: grid; grid-template-columns: minmax(0, 1fr) 80px 36px 86px; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #eceff3; font-size: 11px; color: #5f6368; }
+.sv-item div b { display: block; font-size: 13px; color: #202124; }
+.sv-qty { height: 6px; border-radius: 3px; background: #eceff3; overflow: hidden; }
+.sv-qty i { display: block; height: 100%; border-radius: 3px; animation: sv-fill 1s cubic-bezier(.2,.8,.2,1) .4s both; transform-origin: left; }
+.sv-qty .ok { background: #1e8e3e; } .sv-qty .low { background: #d93025; }
+.sv-item em { justify-self: start; padding: 3px 8px; border-radius: 999px; font: normal 700 11px/1.4 var(--body); }
+.sv-item em.ok { background: #e6f4ea; color: #137333; } .sv-item em.low { background: #fce8e6; color: #b3261e; }
+.sv-ex { margin-top: 4px; font-size: 10px; color: #80868b; }
+.sv-kiosk { width: 340px; padding: 18px; border-radius: 24px; background: #fff; color: #202124; box-shadow: 0 30px 60px -30px #000c; }
+.sv-cam { position: relative; height: 200px; border-radius: 16px; background: #1b2a4d; overflow: hidden; }
+.sv-cam svg { position: absolute; inset: 20px 0; margin: auto; width: 120px; height: 160px; fill: none; stroke: #86a5f6; stroke-width: 2.5; stroke-linecap: round; }
+.sv-cam i { position: absolute; left: 20%; right: 20%; top: 12%; height: 2px; background: #3ddc84; box-shadow: 0 0 12px 2px #3ddc84aa; animation: sv-scan 1.8s ease-in-out infinite alternate; }
+.sv-ok { margin: 14px 0 6px; padding: 10px 12px; border-radius: 12px; background: #e6f4ea; color: #137333; font-size: 12px; }
+.sv-ok b { display: block; font-size: 15px; }
+.sv-pres { display: grid; grid-template-columns: minmax(0, 1fr) 50px 80px; align-items: center; padding: 8px 0; border-top: 1px solid #eceff3; font-size: 12px; color: #5f6368; }
+.sv-pres b { color: #202124; }
+.sv-pres em { justify-self: start; padding: 3px 8px; border-radius: 999px; font: normal 700 11px/1.4 var(--body); }
+.sv-pres .ok { background: #e6f4ea; color: #137333; } .sv-pres .late { background: #fef7e0; color: #b06000; } .sv-pres .out { background: #f1f3f4; color: #5f6368; }
+@keyframes sv-drop { 0% { transform: translateY(-120%); } 15%, 70% { transform: none; } 85%, 100% { transform: translateY(-120%); } }
+@keyframes sv-fill { from { transform: scaleX(0); } }
+@keyframes sv-scan { to { top: 82%; } }
 @media (max-width: 900px) { .svc-visual { min-height: 0; margin-top: 1rem; } .sv-wrap { zoom: .72; } }
 @media (max-width: 420px) { .sv-wrap { zoom: .6; } }
