@@ -10,8 +10,8 @@ const browser = (url, body, lock = false) =>
   `<div class="sv-browser sv-rise"><div class="sv-bar"><i></i><i></i><i></i><span>${lock ? '<svg class="sv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>' : ""}${url}</span></div><div class="sv-page">${body}</div></div>`;
 
 const site = browser(
-  "darzitoun.ma",
-  `<div class="sv-nav"><b>Dar Zitoun</b><span>Menu</span><span>Réserver</span><span>Contact</span></div>
+  "riadlumen.com",
+  `<div class="sv-nav"><b>Riad Lumen</b><span>Menu</span><span>Réserver</span><span>Contact</span></div>
   <div class="sv-hero sv-rise sv-d1"><strong>Cuisine marocaine<br>au cœur de Casablanca</strong><em>Réserver une table</em></div>
   <div class="sv-dishes"><div class="sv-rise sv-d2"><b>Tajines</b>dès 85 DH</div><div class="sv-rise sv-d3"><b>Couscous</b>le vendredi</div><div class="sv-rise sv-d4"><b>Pâtisseries</b>maison</div></div>`
 ) + logos(logo("react", "61DAFB", "React"), logo("wordpress", "ffffff", "WordPress"), logo("shopify", "95BF47", "Shopify"));
@@ -36,13 +36,13 @@ const google = ["4285F4G", "EA4335o", "FBBC05o", "4285F4g", "34A853l", "EA4335e"
 const seo = browser(
   "google.com/search?q=restaurant+casablanca",
   `<div class="sv-search"><span class="sv-google">${google}</span><span class="sv-query">restaurant casablanca</span></div>
-  <div class="sv-results">${result("guide-resto.ma", "Les 10 meilleurs restaurants", "Notre sélection des adresses de la ville…")}${result("leport.ma", "Restaurant Le Port", "Poissons et fruits de mer face à la mer…")}${result("brasserie-centre.ma", "Brasserie du Centre", "Cuisine française au centre-ville…")}${result("darzitoun.ma", "Dar Zitoun · Restaurant marocain", "Cuisine marocaine au cœur de Casablanca. Réservez en ligne.", "sv-top")}</div>`
+  <div class="sv-results">${result("guide-resto.ma", "Les 10 meilleurs restaurants", "Notre sélection des adresses de la ville…")}${result("leport.ma", "Restaurant Le Port", "Poissons et fruits de mer face à la mer…")}${result("brasserie-centre.ma", "Brasserie du Centre", "Cuisine française au centre-ville…")}${result("riadlumen.com", "Riad Lumen · Restaurant marocain", "Cuisine marocaine au cœur de Casablanca. Réservez en ligne.", "sv-top")}</div>`
 ) + logos(logo("googlesearchconsole", "ffffff", "Search Console"), logo("googleanalytics", "E37400", "Google Analytics"));
 
 const check = (title, text, d) =>
   `<div class="sv-check sv-rise sv-d${d}"><span class="sv-tick sv-d${d}">✓</span><div><b>${title}</b>${text}</div></div>`;
 const security = browser(
-  "https://darzitoun.ma",
+  "https://riadlumen.com",
   `<div class="sv-status"><b>État du site</b><span>Tout est en ordre</span></div>
   ${check("Certificat SSL actif", "Connexion sécurisée https", 1)}${check("Sauvegarde", "Copie complète du site chaque jour", 2)}${check("Mises à jour", "Site et extensions à jour", 3)}${check("Protection", "Pare-feu contre les attaques", 4)}`,
   true
