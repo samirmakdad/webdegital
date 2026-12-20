@@ -58,4 +58,29 @@ const app = browser(
   ${order("#1042", "Salma B.", "Livrée", "ok", 1)}${order("#1043", "Youssef A.", "En cours", "wait", 2)}${order("#1044", "Nadia K.", "Livrée", "ok", 3)}${order("#1045", "Omar T.", "Nouvelle", "new", 4)}<small>Données d'exemple</small></div></div>`
 ) + logos(logo("react", "61DAFB", "React"), logo("nodedotjs", "5FA04E", "Node.js"), logo("postgresql", "8fb6e8", "PostgreSQL"));
 
-export const SERVICE_VISUALS = [site, ai, ads, seo, security, app].map((html) => `<div class="sv-wrap">${html}</div>`);
+const product = (name, price, color, d) =>
+  `<div class="sv-prod sv-rise sv-d${d}"><i style="background:${color}"></i><b>${name}</b>${price} DH</div>`;
+const mobile = `<div class="sv-phone sv-rise"><div class="sv-mob">
+  <div class="sv-notif"><b>Votre boutique</b>Votre commande est en route, livraison demain.</div>
+  <div class="sv-mob-head"><b>Bonjour Salma</b><span>Panier · 2</span></div>
+  <div class="sv-mob-search">Rechercher un produit</div>
+  <div class="sv-prods">${product("Sneakers", 590, "#e8d5c4", 1)}${product("Sac en cuir", 450, "#c9d6c3", 2)}${product("Montre", 820, "#d3ddf9", 3)}${product("Lunettes", 260, "#f3d9a7", 4)}</div>
+  <div class="sv-tabs"><span class="on">Accueil</span><span>Catégories</span><span>Commandes</span><span>Profil</span></div>
+</div></div>` + logos(logo("android", "3DDC84", "Android"), logo("apple", "ffffff", "iPhone"), logo("flutter", "47C5FB", "Flutter"));
+
+const item = (name, ref, qty, max, cls, label, d) =>
+  `<div class="sv-item sv-rise sv-d${d}"><div><b>${name}</b>${ref}</div><span class="sv-qty"><i class="${cls}" style="width:${Math.round((qty / max) * 100)}%"></i></span><b>${qty}</b><em class="${cls}">${label}</em></div>`;
+const stock = browser(
+  "app.votremarque.ma/stock",
+  `<div class="sv-stock"><div class="sv-kpis"><div class="sv-rise sv-d1"><small>Produits</small><b>1 240</b></div><div class="sv-rise sv-d2"><small>Entrées du jour</small><b>+86</b></div><div class="sv-rise sv-d3 alert"><small>Alertes</small><b>3</b></div></div>
+  ${item("Huile d'olive 1 L", "REF 1042", 340, 400, "ok", "En stock", 2)}${item("Farine 25 kg", "REF 0871", 18, 400, "low", "Stock bas", 3)}${item("Sucre 1 kg", "REF 0315", 210, 400, "ok", "En stock", 4)}${item("Thé vert 500 g", "REF 0544", 6, 400, "low", "À commander", 5)}<small class="sv-ex">Données d'exemple</small></div>`
+) + logos(logo("googlesheets", "34A853", "Export Sheets"), logo("whatsapp", "25D366", "Alertes WhatsApp"), logo("postgresql", "8fb6e8", "PostgreSQL"));
+
+const present = (name, time, cls, label, d) =>
+  `<div class="sv-pres sv-rise sv-d${d}"><b>${name}</b><span>${time}</span><em class="${cls}">${label}</em></div>`;
+const attendance = `<div class="sv-kiosk sv-rise"><div class="sv-cam"><svg viewBox="0 0 120 140" aria-hidden="true"><path d="M20 4H6v14M100 4h14v14M20 136H6v-14M100 136h14v-14"></path><ellipse cx="60" cy="62" rx="28" ry="36"></ellipse><path d="M24 136c4-22 18-32 36-32s32 10 36 32"></path></svg><i></i></div>
+  <div class="sv-ok sv-rise sv-d3"><b>Bonjour Salma</b>Arrivée enregistrée à 08:57</div>
+  <div class="sv-list">${present("Youssef A.", "08:42", "ok", "À l'heure", 4)}${present("Nadia K.", "09:18", "late", "Retard", 5)}${present("Omar T.", "—", "out", "Absent", 5)}</div>
+</div>` + logos(logo("fastapi", "009688", "FastAPI"), logo("react", "61DAFB", "React"), logo("postgresql", "8fb6e8", "PostgreSQL"));
+
+export const SERVICE_VISUALS = [site, ai, ads, seo, security, app, mobile, stock, attendance].map((html) => `<div class="sv-wrap">${html}</div>`);
