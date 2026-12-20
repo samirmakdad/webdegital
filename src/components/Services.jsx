@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { LuPlus } from "react-icons/lu";
-import Globe from "./Globe.jsx";
+import { SERVICE_VISUALS } from "../data/service-visuals.js";
 import { useLang } from "../i18n/context.js";
 
-// Un point du globe par service ; le globe tourne vers le service ouvert.
-const POINTS = [0, 1, 2, 3, 4, 5].map((i) => ({ lat: i % 2 ? 8 : 30, lon: i * 60 }));
-const POSE = { lon: 0, tilt: 24, roll: 14 };
 
 export default function Services() {
   const { t } = useLang();
@@ -34,7 +31,8 @@ export default function Services() {
           </ul>
           <a href="#simulateur" className="btn btn--blue">{t.services.estimate}</a>
         </div>
-        <Globe className="services__globe" pose={POSE} points={POINTS} active={active} focus={POINTS[active].lon} ink="#ffffff" paper="#12203F" />
+        {/* Maquette du service ouvert ; key relance l'animation à chaque changement */}
+        <div key={active} className="svc-visual" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SERVICE_VISUALS[active] }} />
       </div>
     </section>
   );
