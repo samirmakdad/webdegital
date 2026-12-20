@@ -12,6 +12,9 @@ const INTENTS = [
   ["ai", "ia! ai! intelligence_artificielle artificial automatis automat chatbot assistant dakaa ذكاء اتمتة شات_بوت"],
   ["ads", "ads! pub! pubs! publicite campagne advert campaign facebook instagram ichhar اشهار اعلان حملة"],
   ["seo", "seo! referencement google ranking سيو جوجل محركات"],
+  ["mobile", "mobile! android iphone ios play_store app_store tatbi9_telephone تطبيق_الهاتف تطبيقات_الهاتف"],
+  ["stock", "stock inventaire inventory entrepot depot! makhzoun مخزون مستودع"],
+  ["pointage", "pointage pointeuse presence attendance reconnaissance_faciale face_recognition badge employes حضور الحضور بصمة"],
   ["security", "securite security maintenance pirat hack mise_a_jour صيانة امن! حماية"],
   ["app", "application appli! app! apps! logiciel software tatbi9 tatbiq تطبيق برنامج"],
   ["site", "site sites vitrine portfolio landing boutique e-commerce ecommerce website web! store refonte redesign mou9i3 mawqi3 موقع مواقع متجر"],
@@ -46,4 +49,4 @@ export function findIntent(text) {
 }
 
 /** Sujet -> position du service dans les textes (src/i18n/*.json, services.items). */
-export const SERVICE_INTENTS = ["site", "ai", "ads", "seo", "security", "app"];
+export const SERVICE_INTENTS = ["site", "ai", "ads", "seo", "security", "app", "mobile", "stock", "pointage"];
