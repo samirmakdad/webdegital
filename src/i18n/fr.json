@@ -197,6 +197,7 @@
   "whatsapp_message": "Bonjour webdegital, je souhaite discuter d'un projet digital.",
   "ui": {
     "city": "Casablanca",
+    "city_fr": "France",
     "globe": "Globe interactif : faites-le glisser pour le tourner",
     "mobile": "Mobile",
     "tablet": "Tablette",
