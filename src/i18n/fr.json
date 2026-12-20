@@ -48,6 +48,18 @@
       {
         "title": "Développement d'applications web",
         "desc": "Nous transformons vos processus métier et vos idées innovantes en applications web sur-mesure. Des outils performants, sécurisés et évolutifs."
+      },
+      {
+        "title": "Applications mobiles",
+        "desc": "Des applications Android et iPhone pour vos clients ou votre équipe : commandes, réservations, fidélité, suivi. Publiées sur Google Play et l'App Store."
+      },
+      {
+        "title": "Gestion de stock",
+        "desc": "Suivez vos produits, entrées et sorties en temps réel, recevez une alerte avant la rupture et gérez plusieurs magasins depuis un seul tableau de bord."
+      },
+      {
+        "title": "Système de pointage",
+        "desc": "Pointage des employés par reconnaissance faciale : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie."
       }
     ],
     "estimate": "Estimer le prix de mon projet"
