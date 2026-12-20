@@ -13,7 +13,7 @@ import Footer from "./components/Footer.jsx";
 import Chat from "./components/Chat.jsx";
 
 export default function App() {
-  // Demande préparée par le simulateur, le diagnostic ou l'assistant : elle remplit le formulaire.
+  // Demande préparée par le simulateur ou l'assistant : elle remplit le formulaire.
   const [request, setRequest] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
   return (
@@ -22,7 +22,7 @@ export default function App() {
       <main>
         <Hero />
         <Services />
-        <Ai onTryChat={() => setChatOpen(true)} onRequest={setRequest} />
+        <Ai onTryChat={() => setChatOpen(true)} />
         <About />
         <Work />
         <Process />
