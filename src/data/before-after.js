@@ -17,12 +17,23 @@ const result = (url, title, text, cls = "") => `<div class="sv-result ${cls}"><s
 const ask = (q, a, cls = "") =>
   `<div class="ba-ai ${cls}"><div class="ba-ai-head"><i></i>Assistant IA</div><div class="ba-q">${q}</div><div class="ba-a">${a}</div></div>`;
 
+const spaSite = () => `<div class="spa sv-rise">
+  <div class="spa-laptop"><div class="spa-screen"><div class="spa-site">
+    <div class="spa-top">Showroom à Casablanca · Devis gratuit en 48 h</div>
+    <div class="spa-nav"><b class="spa-logo">SPA<span>FRANCE</span></b><span>Gammes</span><span>Produits</span><span>Projet en photo</span><span>Contact</span><em>Devis gratuit</em></div>
+    <div class="spa-hero"><div class="spa-text sv-rise sv-d1"><small>Saunas · Hammams · Spas · Bains froids</small><h5>Le bien-être <i>haut de gamme</i>, de l'étude à l'installation.</h5><p>Saunas, spas, hammams et bains froids pour les particuliers, les hôtels et les clubs.</p><div class="spa-btns"><span class="g">Lancer votre projet</span><span>Devis gratuit</span></div><div class="spa-stats"><b>+20 ans<small>d'expérience</small></b><b>+1000<small>installations</small></b></div></div>
+    <div class="spa-photos sv-rise sv-d2"><i class="spa-sauna"></i><i class="spa-pool"></i><i class="spa-stone"></i><span class="spa-badge">Devis en 48 h<small>Réponse par un expert</small></span></div></div>
+  </div></div><div class="spa-base"></div></div>
+  <div class="spa-phone sv-rise sv-d3"><div class="spa-m"><div class="spa-m-nav"><b class="spa-logo">SPA<span>FRANCE</span></b><span>☰</span></div><small>Saunas · Hammams · Spas</small><h6>Le bien-être <i>haut de gamme</i>, de l'étude à l'installation.</h6><i class="spa-pool"></i><span class="spa-m-btn">Lancer votre projet</span><div class="spa-stats"><b>+20 ans<small>d'expérience</small></b><b>+1000<small>installations</small></b></div></div></div>
+</div>`;
+const spaOld = `<div class="ba-old"><marquee>Bienvenue chez SPAFRANCE !!!</marquee><h4>SAUNAS ET SPAS</h4><div class="ba-noimg">image introuvable</div><p>Pour un devis appelez-nous au téléphone. Catalogue disponible en PDF (12 Mo).</p><small>Dernière mise à jour : 2016 · Site non adapté au mobile</small></div>`;
+
 // Maquettes avant / après pour chaque onglet
 const MOCKS = [
   // Site web
   [
-    browser("www.restaurant-lumen.wordpress.com/accueil.html", `<div class="ba-old"><marquee>Bienvenue sur notre site internet !!!</marquee><h4>RESTAURANT</h4><div class="ba-noimg">image introuvable</div><p>Pour réserver appelez-nous au téléphone. Le menu est disponible en PDF (4 Mo).</p><small>Dernière mise à jour : 2016 · Site non adapté au mobile</small></div>`),
-    browser("riadlumen.com", `<div class="sv-nav"><b>Riad Lumen</b><span>Menu</span><span>Réserver</span><span>Contact</span></div><div class="sv-hero sv-rise sv-d1"><strong>Cuisine marocaine<br>au cœur de Casablanca</strong><em>Réserver une table</em></div><div class="sv-dishes"><div class="sv-rise sv-d2"><b>Tajines</b>dès 85 DH</div><div class="sv-rise sv-d3"><b>Couscous</b>le vendredi</div><div class="sv-rise sv-d4"><b>Pâtisseries</b>maison</div></div>`) +
+    browser("www.spafrance.e-monsite.com/accueil.html", spaOld),
+    spaSite() +
       logos(logo("react", "61DAFB", "React"), logo("wordpress", "ffffff", "WordPress"), logo("shopify", "95BF47", "Shopify")),
   ],
   // Système de gestion
@@ -68,7 +79,7 @@ const TEXT = {
     before: "Avant",
     after: "Après webdegital",
     tabs: [
-      ["Site web", "Site lent et daté, illisible sur téléphone : les visiteurs partent.", "Site rapide et moderne, réservation en deux clics."],
+      ["Site web", "Site lent et daté, illisible sur téléphone : les visiteurs partent.", "Un site haut de gamme sur ordinateur et mobile, avec devis en ligne."],
       ["Système de gestion", "Fichiers Excel en double, erreurs de calcul, commandes perdues.", "Un tableau de bord clair : commandes, clients et stock au même endroit."],
       ["Application mobile", "Les commandes arrivent en vrac sur WhatsApp et restent sans réponse.", "Une application où vos clients commandent seuls, avec suivi de livraison."],
       ["SEO", "Votre site est en page 4 de Google : personne ne le voit.", "Votre site en tête des résultats pour les recherches de vos clients."],
@@ -81,7 +92,7 @@ const TEXT = {
     before: "Before",
     after: "After webdegital",
     tabs: [
-      ["Website", "Slow, dated site, unreadable on phones: visitors leave.", "Fast, modern site, booking in two clicks."],
+      ["Website", "Slow, dated site, unreadable on phones: visitors leave.", "A premium site on desktop and mobile, with online quotes."],
       ["Management system", "Duplicate Excel files, calculation errors, lost orders.", "A clear dashboard: orders, customers and stock in one place."],
       ["Mobile app", "Orders pile up on WhatsApp and go unanswered.", "An app where customers order on their own, with delivery tracking."],
       ["SEO", "Your site is on page 4 of Google: nobody sees it.", "Your site at the top of the results your customers search for."],
@@ -94,7 +105,7 @@ const TEXT = {
     before: "قبل",
     after: "بعد webdegital",
     tabs: [
-      ["الموقع الإلكتروني", "موقع بطيء وقديم ولا يُقرأ على الهاتف: الزوار يغادرون.", "موقع سريع وعصري، والحجز بنقرتين."],
+      ["الموقع الإلكتروني", "موقع بطيء وقديم ولا يُقرأ على الهاتف: الزوار يغادرون.", "موقع راقٍ على الحاسوب والهاتف، مع طلب عرض السعر عبر الإنترنت."],
       ["نظام التسيير", "ملفات Excel مكررة وأخطاء في الحساب وطلبات ضائعة.", "لوحة تحكم واضحة: الطلبات والعملاء والمخزون في مكان واحد."],
       ["تطبيق الهاتف", "الطلبات تصل بشكل عشوائي على واتساب وتبقى بلا رد.", "تطبيق يطلب منه عملاؤك بأنفسهم مع تتبع التوصيل."],
       ["SEO", "موقعك في الصفحة الرابعة من Google: لا أحد يراه.", "موقعك في أعلى النتائج لما يبحث عنه عملاؤك."],
