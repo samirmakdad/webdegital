@@ -9,12 +9,17 @@ const logos = (...items) => `<div class="sv-logos sv-rise sv-d5">${items.join(""
 const browser = (url, body, lock = false) =>
   `<div class="sv-browser sv-rise"><div class="sv-bar"><i></i><i></i><i></i><span>${lock ? '<svg class="sv-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>' : ""}${url}</span></div><div class="sv-page">${body}</div></div>`;
 
-const site = browser(
-  "riadlumen.com",
-  `<div class="sv-nav"><b>Riad Lumen</b><span>Menu</span><span>Réserver</span><span>Contact</span></div>
-  <div class="sv-hero sv-rise sv-d1"><strong>Cuisine marocaine<br>au cœur de Casablanca</strong><em>Réserver une table</em></div>
-  <div class="sv-dishes"><div class="sv-rise sv-d2"><b>Tajines</b>dès 85 DH</div><div class="sv-rise sv-d3"><b>Couscous</b>le vendredi</div><div class="sv-rise sv-d4"><b>Pâtisseries</b>maison</div></div>`
-) + logos(logo("react", "61DAFB", "React"), logo("wordpress", "ffffff", "WordPress"), logo("shopify", "95BF47", "Shopify"));
+const spaSite = () => `<div class="spa sv-rise">
+  <div class="spa-laptop"><div class="spa-screen"><div class="spa-site">
+    <div class="spa-top">Showroom à Casablanca · Devis gratuit en 48 h</div>
+    <div class="spa-nav"><b class="spa-logo">SPA<span>FRANCE</span></b><span>Gammes</span><span>Produits</span><span>Projet en photo</span><span>Contact</span><em>Devis gratuit</em></div>
+    <div class="spa-hero"><div class="spa-text sv-rise sv-d1"><small>Saunas · Hammams · Spas · Bains froids</small><h5>Le bien-être <i>haut de gamme</i>, de l'étude à l'installation.</h5><p>Saunas, spas, hammams et bains froids pour les particuliers, les hôtels et les clubs.</p><div class="spa-btns"><span class="g">Lancer votre projet</span><span>Devis gratuit</span></div><div class="spa-stats"><b>+20 ans<small>d'expérience</small></b><b>+1000<small>installations</small></b></div></div>
+    <div class="spa-photos sv-rise sv-d2"><i class="spa-sauna"></i><i class="spa-pool"></i><i class="spa-stone"></i><span class="spa-badge">Devis en 48 h<small>Réponse par un expert</small></span></div></div>
+  </div></div><div class="spa-base"></div></div>
+  <div class="spa-phone sv-rise sv-d3"><div class="spa-m"><div class="spa-m-nav"><b class="spa-logo">SPA<span>FRANCE</span></b><span>☰</span></div><small>Saunas · Hammams · Spas</small><h6>Le bien-être <i>haut de gamme</i>, de l'étude à l'installation.</h6><i class="spa-pool"></i><span class="spa-m-btn">Lancer votre projet</span><div class="spa-stats"><b>+20 ans<small>d'expérience</small></b><b>+1000<small>installations</small></b></div></div></div>
+</div>`;
+const spaOld = `<div class="ba-old"><marquee>Bienvenue chez SPAFRANCE !!!</marquee><h4>SAUNAS ET SPAS</h4><div class="ba-noimg">image introuvable</div><p>Pour un devis appelez-nous au téléphone. Catalogue disponible en PDF (12 Mo).</p><small>Dernière mise à jour : 2016 · Site non adapté au mobile</small></div>`;
+const site = spaSite() + logos(logo("react", "61DAFB", "React"), logo("wordpress", "ffffff", "WordPress"), logo("shopify", "95BF47", "Shopify"));
 
 const msg = (me, text, time, d) =>
   `<div class="sv-msg ${me ? "sv-me" : ""} sv-rise sv-d${d}">${text}<small>${time}${me ? " ✓✓" : ""}</small></div>`;
