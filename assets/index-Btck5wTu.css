@@ -157,3 +157,47 @@
 @keyframes sv-scan { to { top: 82%; } }
 @media (max-width: 900px) { .svc-visual { min-height: 0; margin-top: 1rem; } .sv-wrap { zoom: .72; } }
 @media (max-width: 420px) { .sv-wrap { zoom: .6; } }
+
+/* IA : avant / après webdegital */
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 1.5rem 2rem; font: 13px/1.4 var(--body); }
+.ba small { display: block; }
+.ba b, .ba strong { font-weight: 700; }
+.ba-col { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 1rem; border-radius: 28px; }
+.ba-before { border: 2px dashed var(--blue); color: var(--slate); }
+.ba-after { background: var(--navy); color: var(--white); }
+.ba-tag { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: var(--white); color: var(--slate); font-weight: 700; }
+.ba-after .ba-tag { background: var(--blue); color: var(--navy); }
+.ba-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 440px; direction: ltr; color: #202124; }
+.ba-col > p { align-self: stretch; margin: 0; font: 600 1.1rem/1.35 var(--display); text-wrap: pretty; }
+.ba-before .ba-stage > * { filter: saturate(.55); }
+.ba-logos { margin-top: 14px; }
+.ba-old { padding: 14px 22px; font: 14px/1.4 "Times New Roman", serif; color: #333; background: #f4f1e6; height: 100%; }
+.ba-old marquee { display: block; color: #c00; font-weight: 700; }
+.ba-old h4 { margin: 8px 0; font: 700 22px/1 "Times New Roman", serif; color: #00008b; text-decoration: underline; }
+.ba-noimg { display: grid; place-items: center; height: 110px; margin-bottom: 10px; border: 1px solid #aaa; background: #ddd; color: #777; font-size: 12px; }
+.ba-old small { display: block; margin-top: 10px; color: #888; }
+.ba-sheet { font: 12px/1 Arial, sans-serif; }
+.ba-sheet > div { display: grid; grid-template-columns: 28px repeat(4, minmax(0, 1fr)); }
+.ba-sheet span { padding: 8px 6px; border: 1px solid #d0d7de; border-width: 0 1px 1px 0; overflow: hidden; white-space: nowrap; }
+.ba-sheet .h span, .ba-sheet span:first-child { background: #f1f3f4; color: #5f6368; text-align: center; }
+.ba-sheet div:nth-child(3) span:last-child, .ba-sheet div:nth-child(5) span:last-child { color: #d93025; font-weight: 700; }
+.ba-unread { align-self: center; margin-top: auto; padding: 6px 12px; border-radius: 999px; background: #d93025; color: #fff; font-size: 12px; font-weight: 700; }
+.ba-page { margin: 10px 22px 0; color: #5f6368; font-size: 12px; }
+.ba-lost { top: 72px; opacity: .45; }
+.ba-ai { width: 440px; max-width: 100%; padding: 18px; border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -30px #000b; }
+.ba-ai-head { display: flex; align-items: center; gap: 8px; color: #5f6368; font-weight: 700; }
+.ba-ai-head i { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#86a5f6, #12203f, #86a5f6); }
+.ba-q { margin: 14px 0 12px auto; max-width: 80%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #eef2fd; font-size: 14px; }
+.ba-a { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; }
+.ba-a small { padding: 6px 10px; border-radius: 8px; background: #fce8e6; color: #b3261e; font-size: 12px; font-weight: 700; }
+.ba-src { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #e6f4ea; color: #137333; font-size: 12px; font-weight: 700; }
+.ba-snippet { margin: 14px 22px 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid #dadce0; font-size: 13px; color: #4d5156; }
+.ba-snippet small { margin-bottom: 4px; color: #202124; font-size: 11px; }
+.ba-snippet b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 600; color: #202124; }
+.sv-page .ba-snippet:not(.ba-off) { border-color: #4285f4; box-shadow: 0 0 0 2px #4285f433; }
+.ba-faq { display: flex; flex-direction: column; margin: 0 22px; font-size: 13px; color: #202124; }
+.ba-faq b { margin-bottom: 4px; }
+.ba-faq span { padding: 9px 0; border-top: 1px solid #ebebeb; }
+.ba-faq em { padding: 6px 0 0; font-style: normal; color: #4d5156; }
+@media (max-width: 900px) { .ba { grid-template-columns: minmax(0, 1fr); } .ba-stage { min-height: 0; zoom: .72; } }
+@media (max-width: 420px) { .ba-stage { zoom: .6; } }
