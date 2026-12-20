@@ -197,6 +197,7 @@
   "whatsapp_message": "Hello webdegital, I would like to discuss a digital project.",
   "ui": {
     "city": "Casablanca",
+    "city_fr": "France",
     "globe": "Interactive globe: drag to rotate it",
     "mobile": "Mobile",
     "tablet": "Tablet",
