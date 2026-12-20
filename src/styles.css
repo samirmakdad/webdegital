@@ -587,3 +587,42 @@ fieldset { border: 0; padding: 0; }
 .ba-faq em { padding: 6px 0 0; font-style: normal; color: #4d5156; }
 @media (max-width: 900px) { .ba { grid-template-columns: minmax(0, 1fr); } .ba-stage { min-height: 0; zoom: .72; } }
 @media (max-width: 420px) { .ba-stage { zoom: .6; } }
+
+/* Maquette « Création de sites web » : ordinateur + téléphone */
+.spa { position: relative; width: 540px; height: 370px; font-family: "Hanken Grotesk Variable", sans-serif; }
+.spa-laptop { position: absolute; left: 0; top: 0; width: 470px; }
+.spa-screen { height: 300px; padding: 9px; border-radius: 14px 14px 0 0; background: #151515; box-shadow: 0 30px 60px -30px #000c; }
+.spa-site { height: 100%; overflow: hidden; border-radius: 3px; background: #f7f4ee; color: #1b1b1b; }
+.spa-top { padding: 3px; background: #111; color: #d9cfbf; font-size: 6px; text-align: center; letter-spacing: .04em; }
+.spa-nav { display: flex; align-items: center; gap: 9px; padding: 7px 12px; border-bottom: 1px solid #e6dfd2; font-size: 7px; color: #444; }
+.spa-nav em { margin-left: auto; padding: 4px 8px; background: #9b7a3c; color: #fff; font-style: normal; font-weight: 700; }
+.spa-logo { margin-right: 6px; font: 700 11px/1 Georgia, serif; letter-spacing: .18em; color: #1b1b1b; }
+.spa-logo span { color: #a8823d; }
+.spa-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px; padding: 12px; }
+.spa-text small { display: block; font-size: 6px; letter-spacing: .14em; text-transform: uppercase; color: #8a7a5e; }
+.spa-text h5 { margin: 6px 0; font: 400 22px/1.08 Georgia, serif; }
+.spa-text h5 i, .spa-m h6 i { font-style: normal; color: #a8823d; }
+.spa-text p { margin: 0 0 8px; font-size: 7px; line-height: 1.5; color: #555; }
+.spa-btns { display: flex; gap: 5px; font-size: 6px; font-weight: 700; text-transform: uppercase; }
+.spa-btns span { padding: 5px 7px; border: 1px solid #1b1b1b; }
+.spa-btns .g { background: #9b7a3c; border-color: #9b7a3c; color: #fff; }
+.spa-stats { display: flex; gap: 14px; margin-top: 10px; }
+.spa-stats b { font: 400 12px/1.1 Georgia, serif; }
+.spa-stats small { display: block; font: 6px/1.3 "Hanken Grotesk Variable", sans-serif; color: #777; }
+.spa-photos { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; height: 190px; }
+.spa-photos i { border-radius: 2px; }
+.spa-sauna { grid-row: span 2; background: radial-gradient(60% 30% at 50% 40%, #e0218a99, transparent 70%), repeating-linear-gradient(90deg, #4a2f22 0 5px, #5c3b2b 5px 10px); }
+.spa-pool { background: radial-gradient(40% 25% at 40% 45%, #ffffffaa, transparent 70%), linear-gradient(160deg, #7fe3ea, #1aa3b5 60%, #0d7c8c); }
+.spa-stone { background: linear-gradient(135deg, #e9e1d3, #c9bba4); }
+.spa-badge { position: absolute; left: -14px; bottom: 10px; padding: 6px 8px; background: #fff; box-shadow: 0 6px 14px #0003; font: 400 10px/1.2 Georgia, serif; }
+.spa-badge small { display: block; font: 6px "Hanken Grotesk Variable", sans-serif; color: #777; }
+.spa-base { width: 530px; height: 12px; margin-left: -30px; border-radius: 0 0 14px 14px; background: linear-gradient(#d4d4d4, #8f8f8f); }
+.spa-phone { position: absolute; right: 0; bottom: 0; width: 150px; height: 290px; padding: 6px; border-radius: 26px; background: #111; box-shadow: 0 24px 40px -16px #000d; }
+.spa-m { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 10px; box-sizing: border-box; border-radius: 20px; overflow: hidden; background: #f7f4ee; color: #1b1b1b; }
+.spa-m-nav { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+.spa-m-nav .spa-logo { font-size: 9px; }
+.spa-m > small { font-size: 6px; letter-spacing: .12em; text-transform: uppercase; color: #8a7a5e; }
+.spa-m h6 { margin: 0; font: 400 15px/1.1 Georgia, serif; }
+.spa-m .spa-pool { height: 60px; border-radius: 4px; }
+.spa-m-btn { align-self: flex-start; padding: 5px 8px; background: #9b7a3c; color: #fff; font-size: 6px; font-weight: 700; text-transform: uppercase; }
+.spa-m .spa-stats { margin-top: 2px; }
