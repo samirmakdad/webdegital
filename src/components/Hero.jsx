@@ -6,7 +6,10 @@ import { useLang } from "../i18n/context.js";
 
 export default function Hero() {
   const { t } = useLang();
-  const points = useMemo(() => [{ lat: 33.6, lon: -7.6, label: t.ui.city }], [t]);
+  const points = useMemo(() => [
+    { lat: 33.6, lon: -7.6, label: t.ui.city },
+    { lat: 46.6, lon: 2.4, label: t.ui.city_fr },
+  ], [t]);
 
   return (
     <section id="accueil" className="hero">
