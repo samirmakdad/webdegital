@@ -10,7 +10,7 @@ const shortest = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
  * Globe filaire du logo.
  * - libre : tourne lentement et se fait glisser (spin, draggable)
  * - guidé : `focus` = longitude à amener face au spectateur
- * `points` : [{ lat, lon, label? }], `active` = index mis en avant
+ * `points` : [{ lat, lon, label?, side? }], `active` = index mis en avant
  */
 export default function Globe({
   className = "", label, pose = LOGO_POSE, spin = 0, draggable = false, simple = false,
@@ -78,7 +78,10 @@ export default function Globe({
           const fs = Math.max(13, size * 0.027);
           ctx.font = `600 ${fs}px "Hanken Grotesk Variable", "Alexandria Variable", sans-serif`;
           const h = fs * 2, bw = ctx.measureText(pt.label).width + fs * 1.4;
-          const bx = Math.max(-size / 2, Math.min(px - bw / 2, size / 2 - bw)), by = py - r - h - 8;
+          // side : "left" / "right" place l'étiquette à côté du point, sinon au-dessus
+          const gap = r + 8;
+          const x0 = pt.side === "right" ? px + gap : pt.side === "left" ? px - gap - bw : px - bw / 2;
+          const bx = Math.max(-size / 2, Math.min(x0, size / 2 - bw)), by = pt.side ? py - h / 2 : py - r - h - 8;
           ctx.beginPath();
           ctx.roundRect(bx, by, bw, h, h / 2);
           ctx.fill();
