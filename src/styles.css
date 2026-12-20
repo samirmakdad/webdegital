@@ -385,3 +385,26 @@ fieldset { border: 0; padding: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Diagnostic : montrer que les réponses sont des boutons à cliquer */
+.diag__answers::before { content: "Cliquez sur votre réponse"; display: block; margin-bottom: 0.2rem; font-size: 0.9rem; font-weight: 600; color: #5b7fe0; animation: diag-hint 1.8s ease-in-out infinite; }
+:root:lang(en) .diag__answers::before { content: "Click your answer"; }
+:root:lang(ar) .diag__answers::before { content: "اضغط على إجابتك"; }
+.diag__answers button { display: flex; align-items: center; gap: 0.9rem; border: 2px solid transparent; transition: background-color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s; animation: diag-in 0.45s both; }
+.diag__answers button:nth-child(2) { animation-delay: 0.08s; }
+.diag__answers button:nth-child(3) { animation-delay: 0.16s; }
+.diag__answers button::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid #5b7fe0; border-radius: 50%; background: #fff; animation: diag-ping 2.4s ease-out infinite; transition: background-color 0.2s; }
+.diag__answers button:nth-child(2)::before { animation-delay: 0.3s; }
+.diag__answers button:nth-child(3)::before { animation-delay: 0.6s; }
+.diag__answers button::after { content: "→"; margin-inline-start: auto; font-size: 1.25rem; color: #5b7fe0; transition: transform 0.2s; }
+:root[dir="rtl"] .diag__answers button::after { content: "←"; }
+.diag__answers button:hover, .diag__answers button:focus-visible { background: var(--blue-pale); border-color: #5b7fe0; transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(18, 32, 63, 0.5); }
+.diag__answers button:hover::before, .diag__answers button:focus-visible::before { background: #5b7fe0; animation: none; }
+.diag__answers button:hover::after { transform: translateX(5px); }
+:root[dir="rtl"] .diag__answers button:hover::after { transform: translateX(-5px); }
+.diag__answers button:active { transform: scale(0.98); }
+@keyframes diag-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes diag-ping { 0% { box-shadow: 0 0 0 0 rgba(91, 127, 224, 0.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(91, 127, 224, 0); } }
+@keyframes diag-hint { 50% { transform: translateX(6px); } }
+:root[dir="rtl"] .diag__answers::before { animation-name: diag-hint-rtl; }
+@keyframes diag-hint-rtl { 50% { transform: translateX(-6px); } }
