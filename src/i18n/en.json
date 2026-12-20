@@ -48,6 +48,18 @@
       {
         "title": "Web application development",
         "desc": "We transform your business processes and innovative ideas into custom web applications. High-performance, secure, and scalable tools."
+      },
+      {
+        "title": "Mobile apps",
+        "desc": "Android and iPhone apps for your customers or your team: orders, bookings, loyalty, tracking. Published on Google Play and the App Store."
+      },
+      {
+        "title": "Stock management",
+        "desc": "Track your products, stock in and out in real time, get alerted before you run out and manage several shops from one dashboard."
+      },
+      {
+        "title": "Attendance system",
+        "desc": "Employee clock-in with face recognition: arrivals, departures, late arrivals and hours worked, with reports ready for payroll."
       }
     ],
     "estimate": "Estimate the price of my project"
