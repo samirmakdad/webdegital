@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { LuMessageCircle } from "react-icons/lu";
 import { beforeAfter } from "../data/before-after.js";
-import Diagnostic from "./Diagnostic.jsx";
 import { useLang } from "../i18n/context.js";
 
 /** Pour chaque type de projet : avant, puis après webdegital (maquettes de src/data/before-after.js). */
-export default function Ai({ onTryChat, onRequest }) {
+export default function Ai({ onTryChat }) {
   const { t, lang } = useLang();
   const [i, setI] = useState(0);
   const items = beforeAfter(lang);
@@ -28,7 +27,6 @@ export default function Ai({ onTryChat, onRequest }) {
           <button type="button" className="btn btn--navy" onClick={onTryChat}><LuMessageCircle aria-hidden="true" /> {t.chat.try_it}</button>
           <a href="#contact" className="btn btn--line">{t.ai.cta}</a>
         </div>
-        <Diagnostic onRequest={onRequest} />
       </div>
     </section>
   );
