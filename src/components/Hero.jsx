@@ -7,8 +7,8 @@ import { useLang } from "../i18n/context.js";
 export default function Hero() {
   const { t } = useLang();
   const points = useMemo(() => [
-    { lat: 33.6, lon: -7.6, label: t.ui.city },
-    { lat: 46.6, lon: 2.4, label: t.ui.city_fr },
+    { lat: 33.6, lon: -7.6, label: t.ui.city, side: "left" },
+    { lat: 48.86, lon: 2.35, label: t.ui.city_fr, side: "right" },
   ], [t]);
 
   return (
