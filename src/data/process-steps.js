@@ -75,16 +75,15 @@ const TEXT = {
 };
 
 /**
- * Textes et HTML des 7 étapes dans la langue demandée.
- * Une rangée de globes (boutons radio, sans JavaScript) et le détail de l'étape choisie dessous.
+ * Textes et HTML des 7 étapes dans la langue demandée :
+ * une grille de cartes (toutes les informations visibles) et une carte d'appel à l'action.
  */
 export function processSteps(lang) {
   const t = TEXT[lang] ?? TEXT.fr;
-  const n = t.steps.length;
-  const inputs = t.steps.map((_, i) => `<input type="radio" name="pr" id="pr-s${i + 1}"${i === 0 ? " checked" : ""}>`).join("");
-  const track = t.steps.map(([title], i) => `<label for="pr-s${i + 1}" class="prh-tab"><span class="pr-visual">${globe(i + 1)}${extras[i]}</span><b>${i + 1}. ${title}</b></label>`).join("");
-  const panels = t.steps
-    .map(([title, desc, points], i) => `<div class="prh-panel"><small>${i + 1} / ${n}</small><h3>${title}</h3><p>${desc}</p><ul>${points.map((p) => `<li>${p}</li>`).join("")}</ul><i class="prh-bar" style="--p:${((i + 1) / n) * 100}%"></i></div>`)
+  const cards = t.steps
+    .map(([title, desc, points], i) => `<li class="prg-card" style="--i:${i}"><div class="prg-head"><span class="pr-visual">${globe(i + 1)}${extras[i]}</span><em>${String(i + 1).padStart(2, "0")}</em></div><h3>${title}</h3><p>${desc}</p><ul>${points.map((p) => `<li>${p}</li>`).join("")}</ul></li>`)
     .join("");
-  return { title: t.title, subtitle: t.subtitle, cta: t.cta, html: `${inputs}<div class="prh-track">${track}</div><div class="prh-panels">${panels}</div>` };
+  const ready = { fr: "Prêt à lancer votre projet ?", en: "Ready to start your project?", ar: "مستعد لإطلاق مشروعك؟" }[lang] ?? "Prêt à lancer votre projet ?";
+  const cta = `<li class="prg-card prg-cta" style="--i:7"><b>${ready}</b><a href="#contact" class="btn">${t.cta}</a></li>`;
+  return { title: t.title, subtitle: t.subtitle, cta: t.cta, html: cards + cta };
 }
