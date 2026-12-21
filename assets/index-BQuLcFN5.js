@@ -1,3 +1,4 @@
+var __NS=(()=>{const ids=["services","processus","ia","realisations","contact"];const f=()=>{let cur="";const y=innerHeight*.35;for(const id of ids){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<=y)cur=id;}document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("is-active",a.getAttribute("href")==="#"+cur));};addEventListener("scroll",f,{passive:true});addEventListener("load",f);setTimeout(f,1500);return f;})();
 var __SI=(()=>{/*
   Section « Nos solutions IA » : exemples d'interfaces IA réalisées par webdegital.
   Images dans public/ (ia-*.webp).
