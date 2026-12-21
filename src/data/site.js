@@ -22,3 +22,14 @@ export const whatsappLink = (message, number = SITE.whatsapp) =>
 // Ouvre la messagerie du visiteur avec un objet et un message déjà écrits.
 export const mailLink = (email, subject, body) =>
   `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+// Sur ordinateur, un lien mailto: ne fait souvent rien (aucun logiciel de messagerie) :
+// on ouvre alors Gmail dans un nouvel onglet, avec l'objet et le message déjà écrits.
+export function openMail(event) {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const mail = new URL(event.currentTarget.href);
+  const q = mail.searchParams;
+  event.preventDefault();
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: decodeURIComponent(mail.pathname), su: q.get("subject") ?? "", body: q.get("body") ?? "" });
+  window.open(`https://mail.google.com/mail/?${params}`, "_blank", "noopener");
+}
