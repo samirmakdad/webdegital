@@ -157,6 +157,10 @@ export default function Chat({ open, setOpen, onRequest }) {
 
   return (
     <>
+      {/* Bouton WhatsApp (numéro Maroc) au-dessus de l'assistant */}
+      <a className="wa-launcher" href={whatsappLink(t.whatsapp_message)} target="_blank" rel="noreferrer" aria-label={t.ui.whatsapp}>
+        <FaWhatsapp aria-hidden="true" />
+      </a>
       <button ref={launcher} type="button" className="chat-launcher" aria-label={t.chat.open} aria-expanded={open} aria-controls="chat" onClick={() => setOpen(!open)}>
         <Globe simple spin={28} line="#12203F" />
       </button>
