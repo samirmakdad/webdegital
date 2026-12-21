@@ -2,10 +2,17 @@ import { useMemo } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import Globe from "./Globe.jsx";
 import { whatsappLink } from "../data/site.js";
+import { serviceMarquee } from "../data/service-marquee.js";
 import { useLang } from "../i18n/context.js";
 
 // Arc entre Casablanca (0) et la France (1)
 const ARC = [0, 1];
+
+// Prévient la section Services du service à ouvrir (le lien descend vers #services)
+const openService = (e) => {
+  const link = e.target.closest("a[data-svc]");
+  if (link) dispatchEvent(new CustomEvent("open-service", { detail: Number(link.dataset.svc) }));
+};
 
 export default function Hero() {
   const { t } = useLang();
@@ -39,9 +46,10 @@ export default function Hero() {
           </ul>
         </div>
       </div>
-      <ul className="wrap hero__types">
-        {t.hero.types.map((x) => <li key={x}>{x}</li>)}
-      </ul>
+      {/* Services qui défilent : un clic ouvre le service dans « Nos services » */}
+      <div className="wrap hero__marquee" onClick={openService}>
+        <ul className="hero__track" dangerouslySetInnerHTML={{ __html: serviceMarquee(t.services.items) }} />
+      </div>
     </section>
   );
 }
