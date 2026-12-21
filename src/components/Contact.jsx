@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SITE, formEndpoint } from "../data/site.js";
+import { SITE, formEndpoint, whatsappLink, mailLink } from "../data/site.js";
 import Socials from "./Socials.jsx";
 import { useLang } from "../i18n/context.js";
 
@@ -85,8 +85,15 @@ export default function Contact({ request }) {
           <h2>{t.contact.title}</h2>
           <p className="lead">{t.contact.subtitle}</p>
           <dl>
-            <div><dt>{t.contact.info.phone}</dt><dd><a href={SITE.phoneHref} dir="ltr">{SITE.phone}</a></dd></div>
-            <div><dt>{t.contact.info.email}</dt><dd><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></dd></div>
+            {/* Un clic ouvre WhatsApp ou la messagerie avec un message déjà écrit */}
+            <div><dt>{t.contact.info.phone}</dt><dd>
+              <a href={whatsappLink(t.contact.info.wa_msg)} target="_blank" rel="noopener noreferrer" dir="ltr">{SITE.phone}</a>
+              <a href={whatsappLink(t.contact.info.wa_msg, SITE.whatsappFr)} target="_blank" rel="noopener noreferrer" dir="ltr">{SITE.phoneFr}</a>
+            </dd></div>
+            <div><dt>{t.contact.info.email}</dt><dd>
+              <a href={mailLink(SITE.email, t.contact.info.mail_subject, t.contact.info.mail_body)} dir="ltr">{SITE.email}</a>
+              <a href={mailLink(SITE.emailSupport, t.contact.info.mail_subject, t.contact.info.mail_body)} dir="ltr">{SITE.emailSupport}</a>
+            </dd></div>
           </dl>
           <Socials />
         </div>
