@@ -404,3 +404,12 @@
 .langs .langs__menu [aria-pressed="true"] { background: #eaf0ff; }
 .langs .langs__menu [aria-pressed="true"]::after { content: "✓"; color: var(--blue); }
 @keyframes langs-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Type de projet : un bouton qui ouvre la liste */
+.contact form .pick { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 52px; margin-top: .5rem; padding: .7rem 1.1rem; border: 1.5px solid transparent; border-radius: 14px; background: var(--blue-pale); font-weight: 500; color: var(--slate); text-align: start; cursor: pointer; transition: border-color .2s; }
+.contact form .pick.is-set { color: var(--navy); font-weight: 600; }
+.contact form .pick:hover, .contact form .pick[aria-expanded="true"] { border-color: var(--blue); }
+.pick svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.pick[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pick__list { padding: .8rem; border: 1px solid #dfe6fb; border-radius: 14px; animation: langs-in .18s ease-out; }
+.pick__list[hidden] { display: none; }
