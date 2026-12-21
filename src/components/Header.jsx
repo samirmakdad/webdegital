@@ -5,9 +5,9 @@ import { LANGS, useLang } from "../i18n/context.js";
 
 const LINKS = [
   ["services", "#services"],
+  ["process", "#processus"],
   ["ai", "#ia"],
   ["portfolio", "#realisations"],
-  ["process", "#processus"],
   ["contact", "#contact"],
 ];
 
