@@ -3,7 +3,6 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Services from "./components/Services.jsx";
 import Ai from "./components/Ai.jsx";
-import About from "./components/About.jsx";
 import Work from "./components/Work.jsx";
 import Process from "./components/Process.jsx";
 import Clients from "./components/Clients.jsx";
@@ -23,7 +22,6 @@ export default function App() {
         <Services />
         <Process />
         <Ai onTryChat={() => setChatOpen(true)} />
-        <About />
         <Work />
         <Clients />
         <Contact request={request} />
