@@ -62,7 +62,7 @@
         "desc": "Pointage des employés par reconnaissance faciale : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie."
       }
     ],
-    "estimate": "Estimer le prix de mon projet"
+    "estimate": "Demander un devis gratuit"
   },
   "ai": {
     "title": "Une nouvelle vision de votre entreprise, avec l'IA",
@@ -246,7 +246,7 @@
     "hello": "Bonjour ! Je réponds à vos questions sur webdegital et je peux préparer votre demande de devis. Que cherchez-vous ?",
     "services": "Voici ce que nous faisons. Choisissez un service pour en savoir plus.",
     "offer_quote": "Voulez-vous préparer un devis ?",
-    "price": "Le prix dépend de votre projet : type de site, nombre de pages, fonctions. Le simulateur vous donne une fourchette, ou je peux préparer votre demande de devis.",
+    "price": "Le prix dépend de votre projet : type de site, nombre de pages, fonctions. Je peux préparer votre demande de devis gratuit.",
     "delay": "Le délai dépend de la taille du projet. L'équipe vous donne une date après avoir vu votre besoin. Je peux préparer votre demande.",
     "robot": "Je suis un assistant automatique. Je réponds à partir des informations de webdegital. Pour parler à une personne, passez par WhatsApp ou par téléphone.",
     "thanks": "Avec plaisir ! Avez-vous une autre question ?",
@@ -257,7 +257,7 @@
     "ask_budget": "Quel budget avez-vous prévu ?",
     "summary": "Votre demande est prête. Vérifiez-la, puis envoyez-la à l'équipe :",
     "cancelled": "D'accord, j'ai annulé la demande. Que voulez-vous savoir ?",
-    "estimate": "Estimer le prix"
+    "estimate": "Demander un devis"
   },
   "diagnostic": {
     "title": "Où l'IA peut-elle vous aider ?",
