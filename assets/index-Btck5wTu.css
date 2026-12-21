@@ -555,3 +555,25 @@ body { overflow-x: clip; }
 .si__dialog img { display: block; width: 100%; height: auto; }
 .si__close { position: sticky; top: .8rem; float: right; margin: .8rem .8rem -3rem 0; z-index: 1; padding: .5rem 1rem; border: 0; border-radius: 999px; background: #ffffffe6; color: #0b1020; font-weight: 700; cursor: pointer; }
 @media (max-width: 760px) { .si__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Menu : centré au milieu, en capsule, avec animation légère + section active */
+@media (min-width: 1240px) {
+  .header__bar { position: relative; }
+  .header .nav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .header .nav ul { gap: .2rem; padding: .3rem; border: 1px solid #e3e9fb; border-radius: 999px; background: #f6f8ff; box-shadow: 0 6px 20px -14px #12203f55; }
+  .header .nav li { animation: nav-in .5s ease-out both; }
+  .header .nav li:nth-child(2) { animation-delay: .06s; } .header .nav li:nth-child(3) { animation-delay: .12s; }
+  .header .nav li:nth-child(4) { animation-delay: .18s; } .header .nav li:nth-child(5) { animation-delay: .24s; }
+  .header .nav a { position: relative; padding: .55rem 1.05rem; border-radius: 999px; text-decoration: none; transition: color .25s, background-color .3s, transform .25s; }
+  .header .nav a::after { content: ""; position: absolute; left: 1.05rem; right: 1.05rem; bottom: .32rem; height: 2px; border-radius: 2px; background: var(--blue); transform: scaleX(0); transition: transform .3s ease; }
+  .header .nav a:hover { color: var(--blue); text-decoration: none; transform: translateY(-1px); }
+  .header .nav a:hover::after { transform: scaleX(1); }
+  .header .nav a.is-active { background: var(--navy); color: #fff; }
+  .header .nav a.is-active::after { transform: scaleX(0); }
+}
+@media (min-width: 1240px) and (max-width: 1359px) {
+  .header .nav a { padding-inline: .8rem; }
+  .header .nav a::after { left: .8rem; right: .8rem; }
+}
+@keyframes nav-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .header .nav li { animation: none; } .header .nav a, .header .nav a::after { transition: none; } }
