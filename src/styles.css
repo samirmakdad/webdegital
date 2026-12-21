@@ -842,3 +842,17 @@ fieldset { border: 0; padding: 0; }
 }
 @media (max-width: 340px) { .sv-wrap, .ba-stage { zoom: .54; } }
 body { overflow-x: clip; }
+
+/* Accueil : bande des services qui défile (s'arrête au survol) */
+.hero__marquee { overflow: hidden; border-top: 2px solid var(--blue-pale); padding-block: 1.2rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.hero__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: hero-marquee 45s linear infinite; }
+.hero__track li { padding-inline-end: .75rem; }
+.hero__marquee:hover .hero__track, .hero__marquee:focus-within .hero__track { animation-play-state: paused; }
+.hero__track a { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.1rem; border: 1px solid #dfe6fb; border-radius: 999px; background: #eef2ff; color: var(--navy); font-weight: 600; white-space: nowrap; text-decoration: none; transition: background-color .2s, color .2s; }
+.hero__track a:hover, .hero__track a:focus-visible { background: var(--navy); color: var(--white); }
+.hero__track svg { width: 18px; height: 18px; fill: none; stroke: #3f6ff0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
+.hero__track a:hover svg, .hero__track a:focus-visible svg { stroke: #86a5f6; }
+@keyframes hero-marquee { to { transform: translateX(-50%); } }
+:root[dir="rtl"] .hero__track { animation-name: hero-marquee-rtl; }
+@keyframes hero-marquee-rtl { to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) { .hero__marquee { overflow-x: auto; } }
