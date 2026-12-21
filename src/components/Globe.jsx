@@ -11,15 +11,16 @@ const shortest = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
  * - libre : tourne lentement et se fait glisser (spin, draggable)
  * - guidé : `focus` = longitude à amener face au spectateur
  * `points` : [{ lat, lon, label?, side? }], `active` = index mis en avant
+ * `arc` : [i, j] relie deux points par un arc animé
  */
 export default function Globe({
   className = "", label, pose = LOGO_POSE, spin = 0, draggable = false, simple = false,
-  points = [], active = -1, focus = null, line = "#86A5F6", ink = "#12203F", paper = "#ffffff",
+  points = [], active = -1, focus = null, line = "#86A5F6", ink = "#12203F", paper = "#ffffff", arc = null,
 }) {
   const ref = useRef(null);
   const props = useRef({});
   const wake = useRef(() => {});
-  props.current = { spin, points, active, focus, line, ink, paper, basePose: pose };
+  props.current = { spin, points, active, focus, line, ink, paper, arc, basePose: pose };
 
   useEffect(() => {
     const canvas = ref.current;
@@ -62,6 +63,42 @@ export default function Globe({
       }
       ctx.stroke();
 
+      // Arc entre deux points (arc = [i, j]) et un point bleu qui fait l'aller-retour
+      if (p.arc && p.points.length > 1) {
+        const [a, b] = p.arc.map((i) => project(p.points[i].lat, p.points[i].lon, cur));
+        const ang = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+        const at = (u) => {
+          const k1 = Math.sin((1 - u) * ang) / Math.sin(ang), k2 = Math.sin(u * ang) / Math.sin(ang);
+          const h = 1 + 0.06 * Math.sin(Math.PI * u);
+          return [0, 1, 2].map((d) => (a[d] * k1 + b[d] * k2) * h);
+        };
+        const seen = ([x, y, z]) => z >= 0 || x * x + y * y > 1;
+        ctx.save();
+        ctx.globalAlpha = ease;
+        ctx.strokeStyle = p.ink;
+        ctx.lineWidth = w * 0.7;
+        ctx.setLineDash([w * 1.6, w * 1.8]);
+        ctx.beginPath();
+        let pen = false;
+        for (let i = 0; i <= 60; i++) {
+          const q = at(i / 60);
+          if (!seen(q)) { pen = false; continue; }
+          if (pen) ctx.lineTo(q[0] * R, q[1] * R);
+          else ctx.moveTo(q[0] * R, q[1] * R);
+          pen = true;
+        }
+        ctx.stroke();
+        const u = still ? 0.5 : (performance.now() / 2600) % 2;
+        const q = at(u < 1 ? u : 2 - u);
+        if (seen(q)) {
+          ctx.fillStyle = "#3F6FF0";
+          ctx.beginPath();
+          ctx.arc(q[0] * R, q[1] * R, Math.max(4, size * 0.014), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       p.points.forEach((pt, i) => {
         const [x, y, z] = project(pt.lat, pt.lon, cur);
         const alpha = Math.min(1, Math.max(0, z * 5)) * ease;
@@ -81,7 +118,7 @@ export default function Globe({
           // side : "left" / "right" place l'étiquette à côté du point, sinon au-dessus
           const gap = r + 8;
           const x0 = pt.side === "right" ? px + gap : pt.side === "left" ? px - gap - bw : px - bw / 2;
-          const bx = Math.max(-size / 2, Math.min(x0, size / 2 - bw)), by = pt.side ? py - h / 2 : py - r - h - 8;
+          const bx = Math.max(-size / 2, Math.min(x0, size / 2 - bw)), by = pt.side ? py - h / 2 : py - r - h - 8 < -size / 2 ? py + r + 8 : py - r - h - 8; // trop haut : sous le point
           ctx.beginPath();
           ctx.roundRect(bx, by, bw, h, h / 2);
           ctx.fill();
