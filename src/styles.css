@@ -717,3 +717,35 @@ fieldset { border: 0; padding: 0; }
 @keyframes pr-float { 50% { transform: translateY(-5px); } }
 @keyframes pr-pulse { 50% { transform: scale(1.5); } }
 @media (max-width: 600px) { .pr-step { grid-template-columns: 90px minmax(0, 1fr); align-items: start; } .pr-visual { width: 90px; height: 90px; } .pr::before, .pr::after { inset-inline-start: 44px; } .pr-chip { font-size: 9px; } .pr-c1, .pr-c3 { left: -4px; } .pr-c2, .pr-c4 { right: -4px; } .pr-text h3 { font-size: 1.15rem; } }
+
+/* Processus en 7 étapes, en largeur : rangée de globes + détail de l'étape choisie */
+.prh { margin-top: clamp(2rem, 4vw, 3rem); }
+.prh > input { position: absolute; opacity: 0; pointer-events: none; }
+.prh-track { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
+.prh-track::before { content: ""; position: absolute; top: 48px; left: 7%; right: 7%; height: 2px; background: linear-gradient(90deg, var(--blue), var(--navy)); opacity: .35; }
+.prh-tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .25rem; cursor: pointer; text-align: center; opacity: .55; transition: opacity .25s; }
+.prh-tab:hover { opacity: .85; }
+.prh-tab b { font-size: .9rem; line-height: 1.25; color: var(--navy); }
+.prh-tab .pr-visual { width: 96px; height: 96px; transition: transform .3s cubic-bezier(.2,1.4,.4,1); }
+.prh .pr-chip { font-size: 9px; padding: 2px 6px; }
+.prh .pr-badge { width: 24px; height: 24px; } .prh .pr-badge svg { width: 13px; height: 13px; } .prh .pr-lock { margin: -12px; }
+.prh-panel { display: none; position: relative; margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.5rem); border-radius: 28px; background: var(--navy); color: var(--white); overflow: hidden; animation: sv-rise .45s cubic-bezier(.2,.8,.2,1) both; }
+.prh-panel small { color: var(--blue); font-weight: 700; }
+.prh-panel h3 { margin: .25rem 0 .5rem; font-size: clamp(1.4rem, 2.5vw, 2rem); }
+.prh-panel p { max-width: 60ch; margin: 0 0 1rem; color: #d3ddf9; }
+.prh-panel ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.process .prh-panel li { display: block; }
+.prh-panel li { padding: .4rem .9rem; border-radius: 999px; background: #ffffff1a; font-size: .9rem; font-weight: 600; }
+.prh-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p); background: var(--blue); animation: prh-bar .6s ease-out both; }
+@keyframes prh-bar { from { width: 0; } }
+.prh > input:focus-visible ~ .prh-track { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 12px; }
+#pr-s1:checked ~ .prh-track label[for="pr-s1"], #pr-s2:checked ~ .prh-track label[for="pr-s2"], #pr-s3:checked ~ .prh-track label[for="pr-s3"], #pr-s4:checked ~ .prh-track label[for="pr-s4"], #pr-s5:checked ~ .prh-track label[for="pr-s5"], #pr-s6:checked ~ .prh-track label[for="pr-s6"], #pr-s7:checked ~ .prh-track label[for="pr-s7"] { opacity: 1; }
+#pr-s1:checked ~ .prh-track label[for="pr-s1"] .pr-visual, #pr-s2:checked ~ .prh-track label[for="pr-s2"] .pr-visual, #pr-s3:checked ~ .prh-track label[for="pr-s3"] .pr-visual, #pr-s4:checked ~ .prh-track label[for="pr-s4"] .pr-visual, #pr-s5:checked ~ .prh-track label[for="pr-s5"] .pr-visual, #pr-s6:checked ~ .prh-track label[for="pr-s6"] .pr-visual, #pr-s7:checked ~ .prh-track label[for="pr-s7"] .pr-visual { transform: scale(1.15); }
+#pr-s1:checked ~ .prh-panels .prh-panel:nth-child(1), #pr-s2:checked ~ .prh-panels .prh-panel:nth-child(2), #pr-s3:checked ~ .prh-panels .prh-panel:nth-child(3), #pr-s4:checked ~ .prh-panels .prh-panel:nth-child(4), #pr-s5:checked ~ .prh-panels .prh-panel:nth-child(5), #pr-s6:checked ~ .prh-panels .prh-panel:nth-child(6), #pr-s7:checked ~ .prh-panels .prh-panel:nth-child(7) { display: block; }
+@media (max-width: 900px) {
+  .prh-track { display: flex; overflow-x: auto; padding: .75rem .25rem 1rem; scroll-snap-type: x mandatory; }
+  .prh-track::before { display: none; }
+  .prh-tab { flex: 0 0 110px; scroll-snap-align: start; }
+  .prh-tab .pr-visual { width: 72px; height: 72px; }
+  .prh-tab b { font-size: .8rem; }
+}
