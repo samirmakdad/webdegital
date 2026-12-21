@@ -192,8 +192,11 @@
       ]
     },
     "info": {
-      "phone": "Téléphone",
-      "email": "Email"
+      "phone": "Téléphone / WhatsApp",
+      "email": "Email",
+      "wa_msg": "Bonjour webdegital, je souhaite avoir des informations sur vos services.",
+      "mail_subject": "Demande d'information – webdegital",
+      "mail_body": "Bonjour webdegital,\n\nJe souhaite avoir des informations sur vos services.\n\nMerci."
     },
     "errors": {
       "name": "Veuillez indiquer votre nom complet.",
