@@ -7,7 +7,6 @@ import About from "./components/About.jsx";
 import Work from "./components/Work.jsx";
 import Process from "./components/Process.jsx";
 import Clients from "./components/Clients.jsx";
-import Simulator from "./components/Simulator.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import Chat from "./components/Chat.jsx";
@@ -27,7 +26,6 @@ export default function App() {
         <About />
         <Work />
         <Clients />
-        <Simulator onRequest={setRequest} />
         <Contact request={request} />
       </main>
       <Footer />
