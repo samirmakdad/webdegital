@@ -74,11 +74,17 @@ const TEXT = {
   },
 };
 
-/** Textes et HTML des 7 étapes dans la langue demandée. */
+/**
+ * Textes et HTML des 7 étapes dans la langue demandée.
+ * Une rangée de globes (boutons radio, sans JavaScript) et le détail de l'étape choisie dessous.
+ */
 export function processSteps(lang) {
   const t = TEXT[lang] ?? TEXT.fr;
-  const html = t.steps
-    .map(([title, desc, points], i) => `<li class="pr-step"><div class="pr-visual">${globe(i + 1)}${extras[i]}</div><div class="pr-text"><h3><span>${i + 1}</span>${title}</h3><p>${desc}</p><ul>${points.map((p) => `<li>${p}</li>`).join("")}</ul></div></li>`)
+  const n = t.steps.length;
+  const inputs = t.steps.map((_, i) => `<input type="radio" name="pr" id="pr-s${i + 1}"${i === 0 ? " checked" : ""}>`).join("");
+  const track = t.steps.map(([title], i) => `<label for="pr-s${i + 1}" class="prh-tab"><span class="pr-visual">${globe(i + 1)}${extras[i]}</span><b>${i + 1}. ${title}</b></label>`).join("");
+  const panels = t.steps
+    .map(([title, desc, points], i) => `<div class="prh-panel"><small>${i + 1} / ${n}</small><h3>${title}</h3><p>${desc}</p><ul>${points.map((p) => `<li>${p}</li>`).join("")}</ul><i class="prh-bar" style="--p:${((i + 1) / n) * 100}%"></i></div>`)
     .join("");
-  return { title: t.title, subtitle: t.subtitle, cta: t.cta, html };
+  return { title: t.title, subtitle: t.subtitle, cta: t.cta, html: `${inputs}<div class="prh-track">${track}</div><div class="prh-panels">${panels}</div>` };
 }
