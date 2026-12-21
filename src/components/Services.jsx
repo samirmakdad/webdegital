@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuPlus } from "react-icons/lu";
 import { SERVICE_VISUALS } from "../data/service-visuals.js";
 import { useLang } from "../i18n/context.js";
@@ -7,6 +7,12 @@ import { useLang } from "../i18n/context.js";
 export default function Services() {
   const { t } = useLang();
   const [active, setActive] = useState(0);
+  // Un service choisi dans la bande de l'accueil s'ouvre ici
+  useEffect(() => {
+    const open = (e) => setActive(e.detail);
+    addEventListener("open-service", open);
+    return () => removeEventListener("open-service", open);
+  }, []);
 
   return (
     <section id="services" className="services">
