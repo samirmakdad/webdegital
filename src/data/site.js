@@ -12,10 +12,11 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/web-degital-a67606457/",
 };
 
-// Clé d'accès Web3Forms : les demandes arrivent dans SITE.email.
-// Obtenir la clé : https://web3forms.com (saisir contact@webdegital.com, la clé arrive par email).
-// Tant qu'elle est vide, le formulaire ouvre la messagerie du visiteur avec la demande déjà écrite.
-export const WEB3FORMS_KEY = "";
+// Formspree : les demandes arrivent dans la boîte liée à votre compte (contact@webdegital.com).
+// Créer le formulaire sur https://formspree.io (compte contact@webdegital.com), puis coller
+// l'identifiant affiché (ex. "xabcdefg") ici. Tant qu'il est vide, le formulaire ouvre la
+// messagerie du visiteur avec la demande déjà écrite.
+export const FORMSPREE_ID = "";
 
 export const whatsappLink = (message, number = SITE.whatsapp) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;

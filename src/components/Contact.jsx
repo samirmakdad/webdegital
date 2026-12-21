@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SITE, WEB3FORMS_KEY, whatsappLink, mailLink, openMail } from "../data/site.js";
+import { SITE, FORMSPREE_ID, whatsappLink, mailLink, openMail } from "../data/site.js";
 import Socials from "./Socials.jsx";
 import { useLang } from "../i18n/context.js";
 
@@ -62,7 +62,7 @@ export default function Contact({ request }) {
     }
     setStatus("sending");
     try {
-      if (!WEB3FORMS_KEY) {
+      if (!FORMSPREE_ID) {
         // Pas de clé : la messagerie du visiteur s'ouvre avec la demande déjà écrite.
         const lines = [...body.entries()].filter(([k, v]) => v && !k.startsWith("_")).map(([k, v]) => `${k} : ${v}`);
         const mail = mailLink(SITE.email, t.contact.info.mail_subject, lines.join("\n"));
@@ -71,18 +71,16 @@ export default function Contact({ request }) {
         setStatus("opened");
         return;
       }
-      body.append("access_key", WEB3FORMS_KEY);
-      body.append("subject", "Nouvelle demande depuis webdegital.com");
-      body.append("from_name", "webdegital.com");
+      body.append("_subject", "Nouvelle demande depuis webdegital.com");
       // Délai maximum : sans lui, un réseau lent laisse le bouton bloqué sur « Envoi en cours ».
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
         headers: { Accept: "application/json" },
         body,
         signal: AbortSignal.timeout(15000),
       });
       const reply = await res.json();
-      if (!res.ok || reply.success !== true) throw new Error(reply.message ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new Error(reply.errors?.[0]?.message ?? `HTTP ${res.status}`);
       form.reset();
       setPicked("");
       setPrefilled(false);
