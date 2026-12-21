@@ -20,11 +20,16 @@ export default function Contact({ request }) {
 
   const formRef = useRef(null);
   const [prefilled, setPrefilled] = useState(false);
+  // Type de projet : un bouton qui ouvre la liste des choix.
+  const [pickOpen, setPickOpen] = useState(false);
+  const [picked, setPicked] = useState("");
+  useEffect(() => setPicked(""), [f.projects]);
 
   useEffect(() => {
     if (!request) return;
     const fields = formRef.current.elements;
     for (const radio of fields.projectType) radio.checked = radio.value === request.project;
+    setPicked([...fields.projectType].find((radio) => radio.checked)?.value ?? "");
     const budgets = [...fields.budget.options].map((o) => o.value);
     fields.budget.value = budgets.includes(request.budget) ? request.budget : "";
     // Une réponse libre de l'assistant ne correspond à aucun choix : on la garde dans le message.
@@ -50,6 +55,7 @@ export default function Contact({ request }) {
     setErrors(bad);
     const first = Object.keys(bad).find((k) => bad[k]);
     if (first) {
+      if (first === "projectType") setPickOpen(true);
       form.querySelector(`[name="${first}"]`).focus();
       setStatus("idle");
       return;
@@ -67,6 +73,7 @@ export default function Contact({ request }) {
       const reply = await res.json();
       if (!res.ok || String(reply.success) !== "true") throw new Error(reply.message ?? `HTTP ${res.status}`);
       form.reset();
+      setPicked("");
       setPrefilled(false);
       setStatus("sent");
     } catch (error) {
@@ -109,9 +116,13 @@ export default function Contact({ request }) {
           </div>
           <fieldset aria-describedby={errors.projectType ? "err-projectType" : undefined}>
             <legend>{f.project}</legend>
-            <div className="chips">
+            <button type="button" className={`pick ${picked ? "is-set" : ""}`} aria-expanded={pickOpen} onClick={() => setPickOpen(!pickOpen)}>
+              <span>{picked || f.select_project}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div className="chips pick__list" hidden={!pickOpen}>
               {f.projects.map((p) => (
-                <label key={p}><input type="radio" name="projectType" value={p} /><span>{p}</span></label>
+                <label key={p}><input type="radio" name="projectType" value={p} onChange={() => { setPicked(p); setPickOpen(false); }} /><span>{p}</span></label>
               ))}
             </div>
             {err("projectType")}
