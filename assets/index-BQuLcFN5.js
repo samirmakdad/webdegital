@@ -43,14 +43,15 @@ var __WK=(()=>{/*
 */
 const PROJECTS = [
   {
-    id: "elite-drive",
-    name: "Elite Drive",
-    cover: "elite-drive-cover.webp",
-    shots: ["elite-drive-accueil.webp", "elite-drive-reservation.webp", "elite-drive-dashboard.webp"],
+    id: "plateforme-ia",
+    name: "Plateforme IA",
+    cover: "ia-assistant.webp",
+    shots: ["ia-assistant.webp", "ia-entreprise.webp", "ia-integration.webp", "ia-agence.webp"],
+    note: { fr: "Projet exemple réalisé par webdegital.", en: "Sample project built by webdegital.", ar: "مشروع نموذجي من إنجاز webdegital." },
     text: {
-      fr: ["Location VTC & chauffeur privé · Casablanca", ["Site web", "Réservation en ligne", "Tableau de bord"]],
-      en: ["VTC rental & private driver · Casablanca", ["Website", "Online booking", "Dashboard"]],
-      ar: ["تأجير سيارات مع سائق خاص · الدار البيضاء", ["موقع إلكتروني", "حجز عبر الإنترنت", "لوحة تحكم"]],
+      fr: ["Assistant IA, IA entraînée et intégrations · Projet exemple", ["Assistant IA", "Données & CRM", "Intégrations API"]],
+      en: ["AI assistant, trained AI and integrations · Sample project", ["AI assistant", "Data & CRM", "API integrations"]],
+      ar: ["مساعد ذكي وذكاء مدرَّب وربط بالأنظمة · مشروع نموذجي", ["مساعد ذكي", "البيانات وCRM", "ربط API"]],
     },
   },
   {
@@ -65,15 +66,14 @@ const PROJECTS = [
     },
   },
   {
-    id: "plateforme-ia",
-    name: "Plateforme IA",
-    cover: "ia-assistant.webp",
-    shots: ["ia-assistant.webp", "ia-entreprise.webp", "ia-integration.webp", "ia-agence.webp"],
-    note: { fr: "Projet exemple réalisé par webdegital.", en: "Sample project built by webdegital.", ar: "مشروع نموذجي من إنجاز webdegital." },
+    id: "elite-drive",
+    name: "Elite Drive",
+    cover: "elite-drive-cover.webp",
+    shots: ["elite-drive-accueil.webp", "elite-drive-reservation.webp", "elite-drive-dashboard.webp"],
     text: {
-      fr: ["Assistant IA, IA entraînée et intégrations · Projet exemple", ["Assistant IA", "Données & CRM", "Intégrations API"]],
-      en: ["AI assistant, trained AI and integrations · Sample project", ["AI assistant", "Data & CRM", "API integrations"]],
-      ar: ["مساعد ذكي وذكاء مدرَّب وربط بالأنظمة · مشروع نموذجي", ["مساعد ذكي", "البيانات وCRM", "ربط API"]],
+      fr: ["Location VTC & chauffeur privé · Casablanca", ["Site web", "Réservation en ligne", "Tableau de bord"]],
+      en: ["VTC rental & private driver · Casablanca", ["Website", "Online booking", "Dashboard"]],
+      ar: ["تأجير سيارات مع سائق خاص · الدار البيضاء", ["موقع إلكتروني", "حجز عبر الإنترنت", "لوحة تحكم"]],
     },
   },
 ];
