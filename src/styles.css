@@ -250,7 +250,7 @@ h1 { font-size: clamp(2.9rem, min(8.6vw, 16vh), 8.6rem); line-height: 0.95; lett
 .contact .lead { color: #d3ddf9; }
 .contact__info dl { display: grid; gap: 1.5rem; margin-top: 3rem; }
 .contact__info dt { color: var(--blue); }
-.contact__info dd { font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+.contact__info dd { display: grid; gap: .35rem; font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
 .contact__info a { text-decoration: none; }
 .contact__info a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 0.3em; }
 .contact form { background: var(--white); color: var(--navy); border-radius: 28px; padding: clamp(1.4rem, 3.5vw, 2.75rem); display: grid; gap: 1.4rem; }
