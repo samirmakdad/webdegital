@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 import logo from "../assets/logo.png";
 import { LANGS, useLang } from "../i18n/context.js";
@@ -12,15 +12,41 @@ const LINKS = [
   ["contact", "#contact"],
 ];
 
+/** Choix de la langue : un seul bouton (langue actuelle) qui ouvre la liste des langues. */
 function LangSwitch() {
   const { lang, setLang, t } = useLang();
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const current = LANGS.find((l) => l.code === lang) ?? LANGS[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e) => !box.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <div className="langs" role="group" aria-label={t.ui.lang}>
-      {LANGS.map((l) => (
-        <button key={l.code} type="button" lang={l.code} aria-label={l.name} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}>
-          {l.label}
-        </button>
-      ))}
+    <div className="langs" ref={box}>
+      <button type="button" className="langs__toggle" aria-haspopup="true" aria-expanded={open} aria-label={t.ui.lang} onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" /></svg>
+        <span lang={current.code}>{current.label}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="langs__chev"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      {open && (
+        <ul className="langs__menu">
+          {LANGS.map((l) => (
+            <li key={l.code}>
+              <button type="button" lang={l.code} aria-pressed={lang === l.code} onClick={() => { setLang(l.code); setOpen(false); }}>{l.name}</button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
