@@ -1,0 +1,57 @@
+/*
+  Section « Nos réalisations » : projets présentés avec l'accord du client.
+  Les noms des clients sont changés pour préserver leur confidentialité.
+  Images dans public/ (chemin relatif : marche sur github.io et sur un domaine).
+*/
+const PROJECTS = [
+  {
+    id: "elite-drive",
+    name: "Elite Drive",
+    cover: "elite-drive-cover.webp",
+    shots: ["elite-drive-accueil.webp", "elite-drive-reservation.webp", "elite-drive-dashboard.webp"],
+    text: {
+      fr: ["Location VTC & chauffeur privé · Casablanca", ["Site web", "Réservation en ligne", "Tableau de bord"]],
+      en: ["VTC rental & private driver · Casablanca", ["Website", "Online booking", "Dashboard"]],
+      ar: ["تأجير سيارات مع سائق خاص · الدار البيضاء", ["موقع إلكتروني", "حجز عبر الإنترنت", "لوحة تحكم"]],
+    },
+  },
+];
+
+const NOTE = {
+  fr: "Nom du client modifié pour préserver sa confidentialité.",
+  en: "Client name changed for confidentiality.",
+  ar: "تم تغيير اسم العميل حفاظاً على سريته.",
+};
+const CLOSE = { fr: "Fermer", en: "Close", ar: "إغلاق" };
+
+/** HTML des cartes (et de leur galerie) ; complète la grille avec des cases « Projet à venir ». */
+export function workShowcase(lang, view, soon) {
+  const note = NOTE[lang] ?? NOTE.fr;
+  const cards = PROJECTS.map((p) => {
+    const [cat, tags] = p.text[lang] ?? p.text.fr;
+    return `<li class="project">
+  <button type="button" class="project__open" data-open="pj-${p.id}">
+    <span class="project__img"><img src="${p.cover}" alt="${p.name}" loading="lazy" width="1400" height="875"></span>
+    <span class="project__body"><b>${p.name}</b><small>${cat}</small>
+      <span class="project__tags">${tags.map((x) => `<i>${x}</i>`).join("")}</span>
+      <span class="project__cta">${view} →</span></span>
+  </button>
+  <dialog id="pj-${p.id}" class="project__dialog" aria-label="${p.name}">
+    <div class="project__dhead"><b>${p.name}</b><small>${cat}</small><button type="button" data-close>${CLOSE[lang] ?? CLOSE.fr} ✕</button></div>
+    ${p.shots.map((s) => `<img src="${s}" alt="${p.name}" loading="lazy" width="1200" height="750">`).join("")}
+    <p class="project__note">${note}</p>
+  </dialog>
+</li>`;
+  });
+  const free = (3 - ((PROJECTS.length * 2) % 3)) % 3; // le 1er projet occupe 2 colonnes
+  const slots = Array.from({ length: free || 1 }, () => `<li class="slot"><div class="slot__bar"><i></i><i></i><i></i></div><p>${soon}</p></li>`);
+  return cards.join("") + slots.join("");
+}
+
+/** Ouvre / ferme la galerie d'un projet (clic sur la carte, le bouton Fermer ou le fond). */
+export function onWorkClick(e) {
+  const open = e.target.closest("[data-open]");
+  if (open) return document.getElementById(open.dataset.open)?.showModal();
+  const dialog = e.target.closest("dialog");
+  if (dialog && (e.target.closest("[data-close]") || e.target === dialog)) dialog.close();
+}
