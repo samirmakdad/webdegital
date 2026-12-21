@@ -170,6 +170,7 @@
       "budget": "Budget estimatif",
       "optional": "(Optionnel)",
       "select_budget": "Sélectionnez une tranche de budget",
+      "select_project": "Choisissez un type de projet",
       "message": "Message",
       "message_ph": "Décrivez votre projet en quelques lignes…",
       "submit": "Envoyer ma demande",
