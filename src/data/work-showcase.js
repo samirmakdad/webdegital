@@ -26,6 +26,54 @@ const PROJECTS = [
       ar: ["نظام تسيير المخزون · تطبيق ويب", ["تسيير المخزون", "تنبيهات ووصولات", "لوحة تحكم"]],
     },
   },
+  {
+    id: "ia-assistant",
+    name: "Assistant IA 24h/24",
+    cover: "ia-assistant.webp",
+    shots: ["ia-assistant.webp"],
+    note: { fr: "Projet exemple réalisé par webdegital.", en: "Sample project built by webdegital.", ar: "مشروع نموذجي من إنجاز webdegital." },
+    text: {
+      fr: ["Chatbot IA pour le service client · Projet exemple", ["Assistant IA", "WhatsApp", "Tableau de bord"]],
+      en: ["AI customer service chatbot · Sample project", ["AI assistant", "WhatsApp", "Dashboard"]],
+      ar: ["مساعد ذكي لخدمة العملاء · مشروع نموذجي", ["مساعد ذكي", "واتساب", "لوحة تحكم"]],
+    },
+  },
+  {
+    id: "ia-entreprise",
+    name: "IA Entreprise",
+    cover: "ia-entreprise.webp",
+    shots: ["ia-entreprise.webp"],
+    note: { fr: "Projet exemple réalisé par webdegital.", en: "Sample project built by webdegital.", ar: "مشروع نموذجي من إنجاز webdegital." },
+    text: {
+      fr: ["IA entraînée sur les données internes · Projet exemple", ["IA sur mesure", "Documents & CRM", "Indexation"]],
+      en: ["AI trained on internal data · Sample project", ["Custom AI", "Documents & CRM", "Indexing"]],
+      ar: ["ذكاء اصطناعي مدرَّب على بيانات الشركة · مشروع نموذجي", ["ذكاء مخصص", "وثائق وCRM", "فهرسة"]],
+    },
+  },
+  {
+    id: "ia-integration",
+    name: "Hub d’intégration IA",
+    cover: "ia-integration.webp",
+    shots: ["ia-integration.webp"],
+    note: { fr: "Projet exemple réalisé par webdegital.", en: "Sample project built by webdegital.", ar: "مشروع نموذجي من إنجاز webdegital." },
+    text: {
+      fr: ["Connexion de l’IA aux outils existants · Projet exemple", ["API", "CRM", "WhatsApp Business"]],
+      en: ["AI connected to existing tools · Sample project", ["API", "CRM", "WhatsApp Business"]],
+      ar: ["ربط الذكاء الاصطناعي بالأنظمة · مشروع نموذجي", ["API", "CRM", "واتساب للأعمال"]],
+    },
+  },
+  {
+    id: "ia-agence",
+    name: "Plateforme de pilotage",
+    cover: "ia-agence.webp",
+    shots: ["ia-agence.webp"],
+    note: { fr: "Projet exemple réalisé par webdegital.", en: "Sample project built by webdegital.", ar: "مشروع نموذجي من إنجاز webdegital." },
+    text: {
+      fr: ["Tableau de bord Web & IA · Projet exemple", ["Tableau de bord", "Automatisation", "Statistiques"]],
+      en: ["Web & AI control dashboard · Sample project", ["Dashboard", "Automation", "Analytics"]],
+      ar: ["لوحة قيادة للويب والذكاء الاصطناعي · مشروع نموذجي", ["لوحة تحكم", "أتمتة", "إحصائيات"]],
+    },
+  },
 ];
 
 const NOTE = {
@@ -50,7 +98,7 @@ export function workShowcase(lang, view, soon) {
   <dialog id="pj-${p.id}" class="project__dialog" aria-label="${p.name}">
     <div class="project__dhead"><b>${p.name}</b><small>${cat}</small><button type="button" data-close>${CLOSE[lang] ?? CLOSE.fr} ✕</button></div>
     ${p.shots.map((s) => `<img src="${s}" alt="${p.name}" loading="lazy" width="1200" height="750">`).join("")}
-    <p class="project__note">${note}</p>
+    <p class="project__note">${(p.note && (p.note[lang] ?? p.note.fr)) || note}</p>
   </dialog>
 </li>`;
   });
