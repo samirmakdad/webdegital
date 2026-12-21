@@ -18,7 +18,7 @@ function Conversation({ onClose, onRequest }) {
   const c = t.chat;
   const form = t.contact.form;
 
-  const menu = ["services", "ai", "price", "quote", "contact"].map((intent) => ({ label: c.menu[intent], intent }));
+  const menu = ["services", "ai", "price", "quote", "work", "meeting", "faq", "contact"].map((intent) => ({ label: c.menu[intent], intent }));
   const [messages, setMessages] = useState([{ from: "bot", text: c.hello }]);
   const [chips, setChips] = useState(menu);
   const [step, setStep] = useState(null); // devis : null | type | need | budget
@@ -64,11 +64,16 @@ function Conversation({ onClose, onRequest }) {
         return { text: c.services, chips: t.services.items.map((s, i) => ({ label: s.title, intent: SERVICE_INTENTS[i] })) };
       case "contact":
         return { text: `${c.contact}\n\n${SITE.phone}\n${SITE.phoneFr}\n${SITE.email}\n${SITE.emailSupport}`, action: whatsapp, chips: next };
+      case "faq":
+        return { text: c.faq, chips: Object.entries(c.faq_chips).map(([key, label]) => ({ label, intent: key })) };
+      case "work":
+      case "meeting":
+        return { text: c[intent], action: { label: c.whatsapp, href: whatsappLink(c[`${intent}_msg`]) }, chips: next };
       case "unknown":
         return { text: c.unknown, action: whatsapp, chips: menu };
       case "price":
         return { text: c.price, action: { label: c.estimate, href: "#contact" }, chips: next };
-      default: // delay, robot, thanks, hello
+      default: // delay, payment, domain, maintenance, ownership, robot, thanks, hello
         return { text: c[intent], chips: next };
     }
   };
