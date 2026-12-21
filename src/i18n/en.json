@@ -170,6 +170,7 @@
       "budget": "Estimated Budget",
       "optional": "(Optional)",
       "select_budget": "Select a budget range",
+      "select_project": "Choose a project type",
       "message": "Message",
       "message_ph": "Describe your project in a few lines...",
       "submit": "Send my request",
