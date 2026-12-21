@@ -10,7 +10,7 @@ export default function Process() {
       <div className="wrap">
         <h2>{p.title}</h2>
         <p className="lead">{p.subtitle}</p>
-        <ol className="pr" dangerouslySetInnerHTML={{ __html: p.html }} />
+        <div className="prh" dangerouslySetInnerHTML={{ __html: p.html }} />
         <a href="#contact" className="btn btn--navy pr-cta">{p.cta}</a>
       </div>
     </section>
