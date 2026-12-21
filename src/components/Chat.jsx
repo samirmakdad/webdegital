@@ -67,7 +67,7 @@ function Conversation({ onClose, onRequest }) {
       case "unknown":
         return { text: c.unknown, action: whatsapp, chips: menu };
       case "price":
-        return { text: c.price, action: { label: c.estimate, href: "#simulateur" }, chips: next };
+        return { text: c.price, action: { label: c.estimate, href: "#contact" }, chips: next };
       default: // delay, robot, thanks, hello
         return { text: c[intent], chips: next };
     }
