@@ -22,10 +22,10 @@ export default function App() {
       <main>
         <Hero />
         <Services />
+        <Process />
         <Ai onTryChat={() => setChatOpen(true)} />
         <About />
         <Work />
-        <Process />
         <Clients />
         <Simulator onRequest={setRequest} />
         <Contact request={request} />
