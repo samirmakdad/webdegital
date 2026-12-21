@@ -1,7 +1,7 @@
 export const SITE = {
   phone: "+212 638-711276",
   phoneHref: "tel:+212638711276",
-  email: "contact@webdigital.com",
+  email: "contact@webdegital.com",
   whatsapp: "212638711276",
   // Deuxième numéro (France) et adresse du support.
   phoneFr: "+33 7 75 07 08 97",
