@@ -20,6 +20,11 @@
       "Sites e-commerce",
       "Sites entreprise",
       "Outils IA"
+    ],
+    "stats": [
+      [135, "projets réalisés", "+"],
+      [2, "pays : Maroc & France", ""],
+      [9, "services digitaux", ""]
     ]
   },
   "services": {
