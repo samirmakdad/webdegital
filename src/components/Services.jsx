@@ -29,7 +29,7 @@ export default function Services() {
               );
             })}
           </ul>
-          <a href="#simulateur" className="btn btn--blue">{t.services.estimate}</a>
+          <a href="#contact" className="btn btn--blue">{t.services.estimate}</a>
         </div>
         {/* Maquette du service ouvert ; key relance l'animation à chaque changement */}
         <div key={active} className="svc-visual" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SERVICE_VISUALS[active] }} />
