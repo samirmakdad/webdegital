@@ -477,3 +477,34 @@ body { overflow-x: clip; }
 :root[dir="rtl"] .hero__track { animation-name: hero-marquee-rtl; }
 @keyframes hero-marquee-rtl { to { transform: translateX(50%); } }
 @media (prefers-reduced-motion: reduce) { .hero__marquee { overflow-x: auto; } }
+
+/* Réalisations : carte projet (2 colonnes) + galerie en fenêtre */
+.work__grid .project { grid-column: span 2; list-style: none; }
+.project__open { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); width: 100%; height: 100%; padding: 0; overflow: hidden; border: 1px solid #dfe6fb; border-radius: 24px; background: var(--white); color: var(--navy); text-align: start; cursor: pointer; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.project__open:hover, .project__open:focus-visible { transform: translateY(-4px); border-color: var(--blue); box-shadow: 0 22px 44px -26px #12203f80; }
+.project__img { overflow: hidden; background: #f6f8ff; }
+.project__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.project__open:hover .project__img img { transform: scale(1.04); }
+.project__body { display: flex; flex-direction: column; gap: .6rem; padding: 1.6rem; }
+.project__body b { font: 700 1.6rem/1.1 var(--display); }
+.project__body small { color: var(--slate); font-size: .95rem; }
+.project__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+.project__tags i { padding: .3rem .7rem; border-radius: 999px; background: #eef2ff; font-size: .8rem; font-style: normal; font-weight: 600; }
+.project__cta { margin-top: auto; font-weight: 700; color: #3f6ff0; }
+.project__dialog { width: min(1100px, 94vw); max-height: 90vh; padding: 0 1.2rem 1.2rem; border: 0; border-radius: 20px; background: var(--white); color: var(--navy); }
+.project__dialog::backdrop { background: #12203fcc; }
+.project__dialog[open] { animation: langs-in .2s ease-out; }
+.project__dhead { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; padding-block: 1rem; background: var(--white); }
+.project__dhead b { font: 700 1.4rem var(--display); }
+.project__dhead small { color: var(--slate); }
+.project__dhead button { margin-inline-start: auto; padding: .5rem 1rem; border: 1px solid #dfe6fb; border-radius: 999px; background: var(--white); font-weight: 600; cursor: pointer; }
+.project__dialog img { display: block; width: 100%; height: auto; margin-bottom: 1rem; border-radius: 12px; border: 1px solid #e8eeff; }
+.project__note { margin: 0; color: var(--slate); font-size: .85rem; }
+@media (max-width: 860px) {
+  .work__grid .project { grid-column: 1 / -1; }
+  .project__open { grid-template-columns: 1fr; }
+  .project__img { aspect-ratio: 16 / 10; }
+}
+.project .project__img img { aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: contain; object-position: center; }
+.project .project__dialog img { aspect-ratio: auto; object-fit: initial; margin: 0 0 1rem; border-radius: 12px; }
+.project span { text-decoration: none; }
