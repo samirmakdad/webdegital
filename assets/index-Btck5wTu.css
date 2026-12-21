@@ -432,3 +432,13 @@
 .wa-launcher { position: fixed; z-index: 15; inset-block-end: calc(1.25rem + 64px + 0.75rem); inset-inline-end: calc(1.25rem + 4px); display: grid; place-items: center; width: 56px; height: 56px; border: 3px solid var(--white); border-radius: 50%; background: #25d366; color: #fff; font-size: 1.85rem; box-shadow: 0 10px 24px -10px #128c7e; transition: transform 0.2s; }
 .wa-launcher:hover { transform: scale(1.07); }
 .wa-launcher:focus-visible { outline-color: var(--navy); }
+
+/* Accueil : chiffres clés (le nombre monte de 0 à --to) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@property --n { syntax: "<integer>"; initial-value: 0; inherits: false; }
+.hero__stats { display: flex; flex-wrap: wrap; gap: 1.5rem 2.2rem; margin: 0; padding: 0; list-style: none; }
+.hero__stats li { display: grid; gap: .15rem; }
+.hero__stats b { --n: var(--to); counter-reset: n var(--n); font: 700 clamp(1.8rem, 3vw, 2.4rem)/1 var(--display); color: var(--navy); animation: hero-count 1.8s cubic-bezier(.2, .8, .2, 1) .4s backwards; }
+.hero__stats b::before { content: attr(data-plus) counter(n); }
+.hero__stats li > span { font-size: .92rem; font-weight: 600; color: var(--slate); }
+@keyframes hero-count { from { --n: 0; } }
