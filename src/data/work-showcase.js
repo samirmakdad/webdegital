@@ -15,6 +15,17 @@ const PROJECTS = [
       ar: ["تأجير سيارات مع سائق خاص · الدار البيضاء", ["موقع إلكتروني", "حجز عبر الإنترنت", "لوحة تحكم"]],
     },
   },
+  {
+    id: "stockpro",
+    name: "StockPro",
+    cover: "stockpro-cover.webp",
+    shots: ["stockpro-dashboard.webp", "stockpro-produits.webp", "stockpro-alertes.webp", "stockpro-bons-sortie.webp"],
+    text: {
+      fr: ["Système de gestion de stock · Application web", ["Gestion de stock", "Alertes & bons", "Tableau de bord"]],
+      en: ["Stock management system · Web app", ["Inventory", "Alerts & delivery notes", "Dashboard"]],
+      ar: ["نظام تسيير المخزون · تطبيق ويب", ["تسيير المخزون", "تنبيهات ووصولات", "لوحة تحكم"]],
+    },
+  },
 ];
 
 const NOTE = {
@@ -43,8 +54,8 @@ export function workShowcase(lang, view, soon) {
   </dialog>
 </li>`;
   });
-  const free = (3 - ((PROJECTS.length * 2) % 3)) % 3; // le 1er projet occupe 2 colonnes
-  const slots = Array.from({ length: free || 1 }, () => `<li class="slot"><div class="slot__bar"><i></i><i></i><i></i></div><p>${soon}</p></li>`);
+  // 1 projet : carte sur 2 colonnes + case « à venir » ; plusieurs : cartes pleine largeur
+  const slots = Array.from({ length: PROJECTS.length > 1 ? 0 : 1 }, () => `<li class="slot"><div class="slot__bar"><i></i><i></i><i></i></div><p>${soon}</p></li>`);
   return cards.join("") + slots.join("");
 }
 
