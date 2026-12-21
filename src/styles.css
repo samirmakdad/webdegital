@@ -887,3 +887,10 @@ body { overflow-x: clip; }
 .project .project__img img { aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: contain; object-position: center; }
 .project .project__dialog img { aspect-ratio: auto; object-fit: initial; margin: 0 0 1rem; border-radius: 12px; }
 .project span { text-decoration: none; }
+
+/* Réalisations : plusieurs projets = cartes pleine largeur, image à gauche puis à droite */
+.work__grid:has(.project + .project) .project { grid-column: 1 / -1; }
+@media (min-width: 861px) {
+  .work__grid .project:nth-child(even) .project__open { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .work__grid .project:nth-child(even) .project__img { order: 2; }
+}
