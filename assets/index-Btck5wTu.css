@@ -527,3 +527,9 @@ body { overflow-x: clip; }
 .project__body small { font-size: .88rem; }
 .project__tags i { padding: .25rem .6rem; font-size: .75rem; }
 .work__grid .slot { min-height: 100%; }
+
+/* Réalisations : colonnes égales (3 en PC, 2 en tablette, 1 en téléphone) */
+.work__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work__grid .slot { aspect-ratio: auto; min-height: 260px; }
+@media (max-width: 860px) { .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .work__grid .slot { aspect-ratio: auto; } }
+@media (max-width: 560px) { .work__grid { grid-template-columns: minmax(0, 1fr); } }
