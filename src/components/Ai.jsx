@@ -6,7 +6,8 @@ import { useLang } from "../i18n/context.js";
 /** Pour chaque type de projet : avant, puis après webdegital (maquettes de src/data/before-after.js). */
 export default function Ai({ onTryChat }) {
   const { t, lang } = useLang();
-  const [i, setI] = useState(0);
+  // Onglet ouvert par défaut : « Application mobile » (3e onglet)
+  const [i, setI] = useState(2);
   const items = beforeAfter(lang);
 
   return (
