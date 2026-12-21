@@ -821,3 +821,24 @@ fieldset { border: 0; padding: 0; }
 .hero__stats b::before { content: attr(data-plus) counter(n); }
 .hero__stats li > span { font-size: .92rem; font-weight: 600; color: var(--slate); }
 @keyframes hero-count { from { --n: 0; } }
+
+/* Responsive : téléphone, tablette et ordinateur */
+@media (min-width: 861px) and (max-width: 1239px) {
+  h1 { font-size: clamp(2.9rem, min(6.6vw, 14vh), 5.6rem); max-width: 9.5em; }
+  .hero__globe { width: min(42vw, 64vh, 520px); inset-inline-end: -4vw; }
+}
+@media (min-width: 901px) and (max-width: 1240px) { .ba-stage { zoom: .78; } }
+@media (max-width: 860px) {
+  .hero__globe { margin-block: -3vw 1.5rem; }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  .work__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .work__grid .slot { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) {
+  .hero__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .hero__stats b { font-size: 1.75rem; }
+  .hero__stats li > span { font-size: .8rem; }
+}
+@media (max-width: 340px) { .sv-wrap, .ba-stage { zoom: .54; } }
+body { overflow-x: clip; }
