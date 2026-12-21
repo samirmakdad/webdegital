@@ -63,7 +63,7 @@ function Conversation({ onClose, onRequest }) {
       case "services":
         return { text: c.services, chips: t.services.items.map((s, i) => ({ label: s.title, intent: SERVICE_INTENTS[i] })) };
       case "contact":
-        return { text: `${c.contact}\n\n${SITE.phone}\n${SITE.email}`, action: whatsapp, chips: next };
+        return { text: `${c.contact}\n\n${SITE.phone}\n${SITE.phoneFr}\n${SITE.email}\n${SITE.emailSupport}`, action: whatsapp, chips: next };
       case "unknown":
         return { text: c.unknown, action: whatsapp, chips: menu };
       case "price":
