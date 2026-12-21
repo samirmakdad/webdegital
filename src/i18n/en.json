@@ -62,7 +62,7 @@
         "desc": "Employee clock-in with face recognition: arrivals, departures, late arrivals and hours worked, with reports ready for payroll."
       }
     ],
-    "estimate": "Estimate the price of my project"
+    "estimate": "Request a free quote"
   },
   "ai": {
     "title": "A new vision for your business, with AI",
@@ -246,7 +246,7 @@
     "hello": "Hello! I answer your questions about webdegital and can prepare your quote request. What are you looking for?",
     "services": "Here is what we do. Choose a service to learn more.",
     "offer_quote": "Would you like to prepare a quote?",
-    "price": "The price depends on your project: type of site, number of pages, features. The estimator gives you a range, or I can prepare your quote request.",
+    "price": "The price depends on your project: type of site, number of pages, features. I can prepare your free quote request.",
     "delay": "Timing depends on the size of the project. The team gives you a date after reviewing your needs. I can prepare your request.",
     "robot": "I am an automatic assistant. I answer using webdegital's information. To talk to a person, use WhatsApp or the phone.",
     "thanks": "You're welcome! Do you have another question?",
@@ -257,7 +257,7 @@
     "ask_budget": "What budget do you have in mind?",
     "summary": "Your request is ready. Check it, then send it to the team:",
     "cancelled": "OK, I cancelled the request. What would you like to know?",
-    "estimate": "Estimate the price"
+    "estimate": "Request a quote"
   },
   "diagnostic": {
     "title": "Where can AI help you?",
