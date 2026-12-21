@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 import logo from "../assets/logo.png";
 import { LANGS, useLang } from "../i18n/context.js";
+import "../nav-spy.js";
 
 const LINKS = [
   ["services", "#services"],
