@@ -22,9 +22,21 @@
       "AI tools"
     ],
     "stats": [
-      [135, "projects delivered", "+"],
-      [2, "countries: Morocco & France", ""],
-      [9, "digital services", ""]
+      [
+        135,
+        "projects delivered",
+        "+"
+      ],
+      [
+        2,
+        "countries: Morocco & France",
+        ""
+      ],
+      [
+        9,
+        "digital services",
+        ""
+      ]
     ]
   },
   "services": {
@@ -239,7 +251,8 @@
     "sent": "Your request has been sent. We will contact you as soon as possible.",
     "failed": "Your request was not sent. Try again, or write to us on WhatsApp.",
     "by_email": "Send by email",
-    "prefilled": "Your request is already filled in. Add your name and email, then send."
+    "prefilled": "Your request is already filled in. Add your name and email, then send.",
+    "opened": "Your email app opens with your request already written. Just click Send."
   },
   "chat": {
     "title": "webdegital assistant",

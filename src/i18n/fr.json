@@ -22,9 +22,21 @@
       "Outils IA"
     ],
     "stats": [
-      [135, "projets réalisés", "+"],
-      [2, "pays : Maroc & France", ""],
-      [9, "services digitaux", ""]
+      [
+        135,
+        "projets réalisés",
+        "+"
+      ],
+      [
+        2,
+        "pays : Maroc & France",
+        ""
+      ],
+      [
+        9,
+        "services digitaux",
+        ""
+      ]
     ]
   },
   "services": {
@@ -56,7 +68,7 @@
       },
       {
         "title": "Applications mobiles",
-        "desc": "Des applications Android et iPhone pour vos clients ou votre équipe : commandes, réservations, fidélité, suivi. Publiées sur Google Play et l'App Store."
+        "desc": "Des applications Android et iPhone pour vos clients ou votre équipe : commandes, réservations, fidélité, suivi. Publiées sur Google Play et l'App Store."
       },
       {
         "title": "Gestion de stock",
@@ -64,7 +76,7 @@
       },
       {
         "title": "Système de pointage",
-        "desc": "Pointage des employés par reconnaissance faciale : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie."
+        "desc": "Pointage des employés par reconnaissance faciale : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie."
       }
     ],
     "estimate": "Demander un devis gratuit"
@@ -239,7 +251,8 @@
     "sent": "Votre demande a bien été envoyée. Nous vous contacterons dans les plus brefs délais.",
     "failed": "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous sur WhatsApp.",
     "by_email": "Envoyer par email",
-    "prefilled": "Votre demande est déjà remplie. Ajoutez votre nom et votre email, puis envoyez."
+    "prefilled": "Votre demande est déjà remplie. Ajoutez votre nom et votre email, puis envoyez.",
+    "opened": "Votre messagerie s'ouvre avec votre demande déjà écrite. Il suffit de cliquer sur Envoyer."
   },
   "chat": {
     "title": "Assistant webdegital",
@@ -268,8 +281,8 @@
     "services": "Voici ce que nous faisons. Choisissez un service pour en savoir plus.",
     "offer_quote": "Voulez-vous préparer un devis ?",
     "price": "Le prix dépend de votre projet : type de site, nombre de pages, fonctions. Je peux préparer votre demande de devis gratuit.",
-    "delay": "Le délai dépend de ce que vous souhaitez : comptez au moins 1 mois, parfois plus selon les fonctionnalités. Le délai exact est fixé ensemble dans le contrat.",
-    "faq": "Voici les questions qu'on nous pose souvent. Choisissez-en une :",
+    "delay": "Le délai dépend de ce que vous souhaitez : comptez au moins 1 mois, parfois plus selon les fonctionnalités. Le délai exact est fixé ensemble dans le contrat.",
+    "faq": "Voici les questions qu'on nous pose souvent. Choisissez-en une :",
     "faq_chips": {
       "delay": "Délai de réalisation",
       "payment": "Paiement",
@@ -279,9 +292,9 @@
     },
     "payment": "Les modalités de paiement se décident ensemble, selon le projet (avance, paiement en plusieurs fois…), et sont écrites dans le contrat.",
     "domain": "Le nom de domaine et l'hébergement sont inclus dans le projet, et leur prix est précisé dans le contrat. Le domaine est enregistré au nom du propriétaire du projet.",
-    "maintenance": "La maintenance est gratuite : sa fréquence et ce qu'elle couvre sont fixés ensemble dans le contrat.",
+    "maintenance": "La maintenance est gratuite : sa fréquence et ce qu'elle couvre sont fixés ensemble dans le contrat.",
     "ownership": "Oui, vous devenez propriétaire de votre site et vous le gérez comme vous le souhaitez.",
-    "work": "Écrivez-nous sur WhatsApp : nous vous envoyons les liens de nos projets réels pour que vous les voyiez en ligne.",
+    "work": "Écrivez-nous sur WhatsApp : nous vous envoyons les liens de nos projets réels pour que vous les voyiez en ligne.",
     "work_msg": "Bonjour webdegital, je souhaite voir des exemples de vos projets réalisés.",
     "meeting": "Nous pouvons organiser une réunion (appel ou visio), ou notre équipe se déplace chez vous. Écrivez-nous sur WhatsApp pour fixer le rendez-vous.",
     "meeting_msg": "Bonjour webdegital, je souhaite prendre rendez-vous (réunion ou visite de votre équipe).",

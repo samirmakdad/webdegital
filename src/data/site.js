@@ -12,9 +12,10 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/web-degital-a67606457/",
 };
 
-// Le formulaire est envoyé à SITE.email par FormSubmit (https://formsubmit.co).
-// Au premier envoi, FormSubmit écrit à cette adresse : cliquer sur le lien pour activer.
-export const formEndpoint = `https://formsubmit.co/ajax/${SITE.email}`;
+// Clé d'accès Web3Forms : les demandes arrivent dans SITE.email.
+// Obtenir la clé : https://web3forms.com (saisir contact@webdegital.com, la clé arrive par email).
+// Tant qu'elle est vide, le formulaire ouvre la messagerie du visiteur avec la demande déjà écrite.
+export const WEB3FORMS_KEY = "";
 
 export const whatsappLink = (message, number = SITE.whatsapp) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SITE, formEndpoint, whatsappLink, mailLink, openMail } from "../data/site.js";
+import { SITE, WEB3FORMS_KEY, whatsappLink, mailLink, openMail } from "../data/site.js";
 import Socials from "./Socials.jsx";
 import { useLang } from "../i18n/context.js";
 
@@ -62,16 +62,27 @@ export default function Contact({ request }) {
     }
     setStatus("sending");
     try {
+      if (!WEB3FORMS_KEY) {
+        // Pas de clé : la messagerie du visiteur s'ouvre avec la demande déjà écrite.
+        const lines = [...body.entries()].filter(([k, v]) => v && !k.startsWith("_")).map(([k, v]) => `${k} : ${v}`);
+        const mail = mailLink(SITE.email, t.contact.info.mail_subject, lines.join("\n"));
+        if (matchMedia("(hover: hover) and (pointer: fine)").matches) openMail({ currentTarget: { href: mail }, preventDefault() {} });
+        else window.location.href = mail;
+        setStatus("opened");
+        return;
+      }
+      body.append("access_key", WEB3FORMS_KEY);
+      body.append("subject", "Nouvelle demande depuis webdegital.com");
+      body.append("from_name", "webdegital.com");
       // Délai maximum : sans lui, un réseau lent laisse le bouton bloqué sur « Envoi en cours ».
-      const res = await fetch(formEndpoint, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { Accept: "application/json" },
         body,
         signal: AbortSignal.timeout(15000),
       });
-      // FormSubmit peut répondre 200 avec success "false" (formulaire pas encore activé).
       const reply = await res.json();
-      if (!res.ok || String(reply.success) !== "true") throw new Error(reply.message ?? `HTTP ${res.status}`);
+      if (!res.ok || reply.success !== true) throw new Error(reply.message ?? `HTTP ${res.status}`);
       form.reset();
       setPicked("");
       setPrefilled(false);
@@ -138,6 +149,7 @@ export default function Contact({ request }) {
           <button type="submit" className="btn btn--navy" disabled={status === "sending"}>{status === "sending" ? f.submitting : f.submit}</button>
           <p role="status" className={`form__status form__status--${status}`}>
             {status === "sent" && t.ui.sent}
+            {status === "opened" && t.ui.opened}
             {status === "failed" && t.ui.failed}
           </p>
         </form>
