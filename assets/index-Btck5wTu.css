@@ -533,3 +533,25 @@ body { overflow-x: clip; }
 .work__grid .slot { aspect-ratio: auto; min-height: 260px; }
 @media (max-width: 860px) { .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .work__grid .slot { aspect-ratio: auto; } }
 @media (max-width: 560px) { .work__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Section « Nos solutions IA » (exemples d'interfaces) */
+.si { padding-block: clamp(3.5rem, 7vw, 6rem); background: #0b1020; color: #e6e9f2; }
+.si__head { max-width: 760px; margin-bottom: clamp(1.8rem, 4vw, 2.8rem); }
+.si__head h2 { color: #fff; }
+.si__head p { margin-top: .7rem; color: #a3adc8; font-size: 1.05rem; }
+.si__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; padding: 0; list-style: none; }
+.si__card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 1px solid #222b47; border-radius: 20px; background: linear-gradient(180deg, #121a33, #0e1428); color: inherit; text-align: start; cursor: zoom-in; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.si__card:hover, .si__card:focus-visible { transform: translateY(-4px); border-color: #7c5cff; box-shadow: 0 24px 50px -28px #7c5cffaa; }
+.si__img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid #222b47; }
+.si__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s; }
+.si__card:hover .si__img img { transform: scale(1.03); }
+.si__img em { position: absolute; right: .8rem; bottom: .8rem; padding: .35rem .75rem; border-radius: 999px; background: #0b1020cc; color: #fff; font-size: .8rem; font-style: normal; font-weight: 600; opacity: 0; transition: opacity .25s; }
+.si__card:hover .si__img em { opacity: 1; }
+.si__body { display: flex; flex-direction: column; gap: .4rem; padding: 1.2rem 1.4rem 1.4rem; }
+.si__body b { font: 700 1.25rem/1.2 var(--display); color: #fff; }
+.si__body small { color: #a3adc8; font-size: .95rem; line-height: 1.5; }
+.si__dialog { width: min(1400px, 95vw); max-height: 94vh; padding: 0; border: 0; border-radius: 16px; background: #0b1020; overflow: auto; }
+.si__dialog::backdrop { background: #050814e6; }
+.si__dialog img { display: block; width: 100%; height: auto; }
+.si__close { position: sticky; top: .8rem; float: right; margin: .8rem .8rem -3rem 0; z-index: 1; padding: .5rem 1rem; border: 0; border-radius: 999px; background: #ffffffe6; color: #0b1020; font-weight: 700; cursor: pointer; }
+@media (max-width: 760px) { .si__grid { grid-template-columns: minmax(0, 1fr); } }
