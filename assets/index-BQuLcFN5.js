@@ -54,8 +54,8 @@ function workShowcase(lang, view, soon) {
   </dialog>
 </li>`;
   });
-  // 1 projet : carte sur 2 colonnes + case « à venir » ; plusieurs : cartes pleine largeur
-  const slots = Array.from({ length: PROJECTS.length > 1 ? 0 : 1 }, () => `<li class="slot"><div class="slot__bar"><i></i><i></i><i></i></div><p>${soon}</p></li>`);
+  // 3 projets par ligne : on complète la dernière ligne avec des cases « Projet à venir »
+  const slots = Array.from({ length: (3 - (PROJECTS.length % 3)) % 3 }, () => `<li class="slot"><div class="slot__bar"><i></i><i></i><i></i></div><p>${soon}</p></li>`);
   return cards.join("") + slots.join("");
 }
 
