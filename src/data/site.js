@@ -16,7 +16,7 @@ export const SITE = {
 // Créer le formulaire sur https://formspree.io (compte contact@webdegital.com), puis coller
 // l'identifiant affiché (ex. "xabcdefg") ici. Tant qu'il est vide, le formulaire ouvre la
 // messagerie du visiteur avec la demande déjà écrite.
-export const FORMSPREE_ID = "";
+export const FORMSPREE_ID = "moewpayp";
 
 export const whatsappLink = (message, number = SITE.whatsapp) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
