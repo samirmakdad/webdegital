@@ -6,12 +6,12 @@
   N'ajoutez que des entreprises qui ont donné leur accord écrit pour afficher leur logo.
 */
 export const clients = [
-  { name: "YOLAILA", logo: "/clients/yolaila.png" },
-  { name: "Impact", logo: "/clients/impact.png" },
-  { name: "Chez Sophie", logo: "/clients/chez-sophie.png" },
-  { name: "ANCV Chèque-Vacances", logo: "/clients/ancv.png" },
-  { name: "Marex Industrie", logo: "/clients/marex.png" },
-  { name: "Locatour", logo: "/clients/locatour.png" },
-  { name: "Centre AMAcasa", logo: "/clients/ama-casa.png" },
-  { name: "La Ruche Groupe Scolaire", logo: "/clients/la-ruche.png" },
+  { name: "YOLAILA", logo: "clients/yolaila.png" },
+  { name: "Impact", logo: "clients/impact.png" },
+  { name: "Chez Sophie", logo: "clients/chez-sophie.png" },
+  { name: "ANCV Chèque-Vacances", logo: "clients/ancv.png" },
+  { name: "Marex Industrie", logo: "clients/marex.png" },
+  { name: "Locatour", logo: "clients/locatour.png" },
+  { name: "Centre AMAcasa", logo: "clients/ama-casa.png" },
+  { name: "La Ruche Groupe Scolaire", logo: "clients/la-ruche.png" },
 ];
