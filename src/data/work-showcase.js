@@ -50,6 +50,18 @@ const PROJECTS = [
       ar: ["عقارات بالمغرب · تطبيق للهواتف", ["فلل ورياض", "البحث عن العقارات", "تواصل عبر واتساب"]],
     },
   },
+  {
+    id: "restaurantly",
+    name: "Restaurantly",
+    cover: "projects/restaurantly/accueil.jpg",
+    shots: ["projects/restaurantly/accueil.jpg", "projects/restaurantly/menu.jpg"],
+    note: { fr: "Projet d'un partenaire.", en: "A partner's project.", ar: "مشروع لأحد الشركاء." },
+    text: {
+      fr: ["Site web de restaurant · Projet partenaire", ["Menu en ligne", "Réservation de table", "Design responsive"]],
+      en: ["Restaurant website · Partner project", ["Online menu", "Table booking", "Responsive design"]],
+      ar: ["موقع مطعم · مشروع شريك", ["قائمة الطعام", "حجز الطاولات", "تصميم متجاوب"]],
+    },
+  },
 ];
 
 const NOTE = {
