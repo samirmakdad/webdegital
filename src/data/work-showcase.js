@@ -38,6 +38,18 @@ const PROJECTS = [
       ar: ["تأجير سيارات مع سائق خاص · الدار البيضاء", ["موقع إلكتروني", "حجز عبر الإنترنت", "لوحة تحكم"]],
     },
   },
+  {
+    id: "yolaila",
+    name: "Yolaila",
+    cover: "projects/yolaila/accueil.jpg",
+    shots: ["projects/yolaila/accueil.jpg", "projects/yolaila/villas.jpg"],
+    note: { fr: "Captures de l'application mobile.", en: "Mobile app screenshots.", ar: "لقطات من التطبيق للهواتف." },
+    text: {
+      fr: ["Immobilier au Maroc · Application mobile", ["Villas & riads", "Recherche de biens", "Contact WhatsApp"]],
+      en: ["Real estate in Morocco · Mobile app", ["Villas & riads", "Property search", "WhatsApp contact"]],
+      ar: ["عقارات بالمغرب · تطبيق للهواتف", ["فلل ورياض", "البحث عن العقارات", "تواصل عبر واتساب"]],
+    },
+  },
 ];
 
 const NOTE = {
