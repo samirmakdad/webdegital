@@ -53,13 +53,27 @@ const PROJECTS = [
   {
     id: "restaurantly",
     name: "Restaurantly",
+    demo: true,
     cover: "projects/restaurantly/accueil.jpg",
     shots: ["projects/restaurantly/accueil.jpg", "projects/restaurantly/menu.jpg"],
-    note: { fr: "Projet d'un partenaire.", en: "A partner's project.", ar: "مشروع لأحد الشركاء." },
+    note: { fr: "Modèle de site (template) présenté à titre de démonstration, non réalisé par l'agence.", en: "Website template shown as a demo, not built by the agency.", ar: "قالب موقع معروض كعرض توضيحي، وليس من إنجاز الوكالة." },
     text: {
-      fr: ["Site web de restaurant · Projet partenaire", ["Menu en ligne", "Réservation de table", "Design responsive"]],
-      en: ["Restaurant website · Partner project", ["Online menu", "Table booking", "Responsive design"]],
-      ar: ["موقع مطعم · مشروع شريك", ["قائمة الطعام", "حجز الطاولات", "تصميم متجاوب"]],
+      fr: ["Modèle de site restaurant · Démonstration", ["Menu en ligne", "Réservation de table", "Design responsive"]],
+      en: ["Restaurant website template · Demo", ["Online menu", "Table booking", "Responsive design"]],
+      ar: ["قالب موقع مطعم · عرض توضيحي", ["قائمة الطعام", "حجز الطاولات", "تصميم متجاوب"]],
+    },
+  },
+  {
+    id: "impact",
+    name: "Impact",
+    demo: true,
+    cover: "projects/impact/accueil.jpg",
+    shots: ["projects/impact/accueil.jpg"],
+    note: { fr: "Modèle de site (template) présenté à titre de démonstration, non réalisé par l'agence.", en: "Website template shown as a demo, not built by the agency.", ar: "قالب موقع معروض كعرض توضيحي، وليس من إنجاز الوكالة." },
+    text: {
+      fr: ["Modèle de site vitrine · Démonstration", ["Page d'accueil", "Services", "Design responsive"]],
+      en: ["Company website template · Demo", ["Homepage", "Services", "Responsive design"]],
+      ar: ["قالب موقع شركة · عرض توضيحي", ["الصفحة الرئيسية", "الخدمات", "تصميم متجاوب"]],
     },
   },
 ];
