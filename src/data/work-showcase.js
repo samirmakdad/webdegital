@@ -42,7 +42,7 @@ const PROJECTS = [
     id: "yolaila",
     name: "Yolaila",
     cover: "projects/yolaila/accueil.jpg",
-    shots: ["projects/yolaila/accueil.jpg", "projects/yolaila/villas.jpg"],
+    shots: ["projects/yolaila/accueil.jpg", "projects/yolaila/villas.jpg", "projects/yolaila/liste-villas.jpg", "projects/yolaila/detail.jpg", "projects/yolaila/contact-agent.jpg"],
     note: { fr: "Captures de l'application mobile.", en: "Mobile app screenshots.", ar: "لقطات من التطبيق للهواتف." },
     text: {
       fr: ["Immobilier au Maroc · Application mobile", ["Villas & riads", "Recherche de biens", "Contact WhatsApp"]],
