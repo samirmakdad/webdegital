@@ -1,0 +1,18 @@
+# webdegital
+
+> Agence digitale à Casablanca (Maroc) : création de sites web, intégration d'outils IA, référencement (SEO et GEO), publicité digitale, maintenance et applications.
+
+Site en français, anglais et arabe.
+
+## Services
+- Création de sites web (vitrine, landing page, e-commerce)
+- Intégration d'outils IA : assistant sur site ou WhatsApp, automatisation des demandes
+- Référencement naturel (SEO) et optimisation pour les assistants IA (GEO)
+- Publicité digitale (Ads)
+- Sécurité et maintenance
+- Applications web et mobiles
+
+## Contact
+- Email : contact@webdegital.com
+- Téléphone / WhatsApp : +212 638-711276
+- Site : https://samirmakdad.github.io/webdegital/

@@ -386,7 +386,7 @@ fieldset { border: 0; padding: 0; }
   .clients__grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
-  .chat { inset: 0; width: auto; height: 100dvh; border: 0; border-radius: 0; }
+  .chat { inset-inline: 0.5rem; inset-block-end: 0.5rem; width: auto; height: min(74dvh, 640px); border-radius: 22px; }
   .header__cta { display: none; }
   .header__logo img { width: 128px; }
   .actions .btn { width: 100%; }
