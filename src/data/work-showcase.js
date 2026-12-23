@@ -63,6 +63,23 @@ const PROJECTS = [
       ar: ["قالب موقع مطعم · عرض توضيحي", ["قائمة الطعام", "حجز الطاولات", "تصميم متجاوب"]],
     },
   },
+  {
+    id: "yuzu-bowl",
+    name: "Yuzu Bowl",
+    demo: true,
+    cover: "projects/yuzu-bowl/bowls.jpg",
+    shots: ["projects/yuzu-bowl/bowls.jpg", "projects/yuzu-bowl/ramen.jpg"],
+    note: {
+      fr: "Démonstration d'application de commande, créée par l'agence : nom, plats et prix sont fictifs.",
+      en: "Ordering app demo created by the agency: name, dishes and prices are fictional.",
+      ar: "عرض توضيحي لتطبيق طلب طعام من إنجاز الوكالة: الاسم والأطباق والأسعار وهمية.",
+    },
+    text: {
+      fr: ["Application de commande · Démonstration", ["Menu en ligne", "Panier", "Commande en ligne"]],
+      en: ["Ordering app · Demo", ["Online menu", "Cart", "Online ordering"]],
+      ar: ["تطبيق طلب طعام · عرض توضيحي", ["قائمة إلكترونية", "سلة المشتريات", "طلب إلكتروني"]],
+    },
+  },
 ];
 
 const NOTE = {

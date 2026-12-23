@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Yuzu Bowl : démonstration d'application mobile</title>
+  <style>
+    :root { --ink: #1d1b19; --paper: #fbf7f0; --card: #ffffff; --leaf: #2f6b4f; --red: #d6453d; --gold: #e8b33c; --soft: #8a847b; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 400 15px/1.45 "Segoe UI", system-ui, sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
+    .app { max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 96px; background: var(--paper); }
+    header { display: flex; align-items: center; gap: 12px; padding: 18px 18px 10px; }
+    .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--leaf); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px; }
+    .brand b { display: block; font-size: 17px; }
+    .brand small { color: var(--soft); }
+    .cart-btn { margin-inline-start: auto; position: relative; width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--ink); color: #fff; font-size: 18px; cursor: pointer; }
+    .cart-btn span { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 0 5px; }
+    .hero { margin: 6px 18px 14px; padding: 18px; border-radius: 20px; background: var(--leaf); color: #fff; }
+    .hero h1 { font: 800 22px/1.2 "Segoe UI", system-ui, sans-serif; }
+    .hero p { opacity: .9; margin-top: 6px; font-size: 14px; }
+    .hero .meta { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .hero .meta i { font-style: normal; background: rgba(255,255,255,.18); padding: 5px 10px; border-radius: 999px; font-size: 12px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 12px; scrollbar-width: none; }
+    .tabs button { flex: none; border: 1px solid #e6dfd2; background: var(--card); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search { margin: 0 18px 12px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid #e6dfd2; color: var(--soft); }
+    h2 { font: 800 18px "Segoe UI", system-ui, sans-serif; margin: 14px 18px 8px; }
+    .list { display: grid; gap: 10px; padding: 0 18px; }
+    .item { display: grid; grid-template-columns: 62px 1fr auto; gap: 12px; align-items: center; background: var(--card); border-radius: 16px; padding: 10px; border: 1px solid #efe8dc; }
+    .dish { width: 62px; height: 62px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
+    .item b { display: block; }
+    .item small { color: var(--soft); }
+    .price { display: block; margin-top: 4px; font-weight: 800; color: var(--red); }
+    .add { width: 38px; height: 38px; border-radius: 12px; border: 0; background: var(--gold); font-size: 20px; font-weight: 800; cursor: pointer; }
+    .bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(400px, calc(100% - 28px)); display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--ink); color: #fff; }
+    .bar div { margin-inline-end: auto; }
+    .bar small { opacity: .75; display: block; }
+    .bar button { border: 0; padding: 11px 16px; border-radius: 12px; background: var(--gold); font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">Y</div>
+      <div class="brand"><b>Yuzu Bowl</b><small>Cuisine asiatique · Démo</small></div>
+      <button class="cart-btn" id="cart" aria-label="Panier">🛒<span id="count">0</span></button>
+    </header>
+
+    <section class="hero">
+      <h1>Bowls, ramen et sushi préparés à la commande</h1>
+      <p>Livraison, à emporter ou sur place.</p>
+      <div class="meta"><i>Ouvert · 12:00 – 23:00</i><i>Livraison 30 min</i><i>Centre-ville</i></div>
+    </section>
+
+    <nav class="tabs" id="tabs">
+      <button aria-pressed="true" data-cat="bowls">Bowls</button>
+      <button aria-pressed="false" data-cat="ramen">Ramen</button>
+      <button aria-pressed="false" data-cat="sushi">Sushi</button>
+      <button aria-pressed="false" data-cat="boissons">Boissons</button>
+    </nav>
+
+    <div class="search">Rechercher un plat…</div>
+    <h2 id="cat-title">Bowls</h2>
+    <ul class="list" id="list"></ul>
+  </main>
+
+  <div class="bar">
+    <div><small>Panier</small><b id="total">0 DH</b></div>
+    <button id="order">Commander</button>
+  </div>
+
+  <script>
+    const MENU = {
+      bowls: [
+        { name: "Bowl saumon yuzu", desc: "Riz, saumon, avocat, edamame", price: 65, icon: "🍣", bg: "#fde2d6" },
+        { name: "Bowl poulet teriyaki", desc: "Riz, poulet, légumes sautés", price: 55, icon: "🍗", bg: "#f6e6b8" },
+        { name: "Bowl tofu croustillant", desc: "Quinoa, tofu, sauce sésame", price: 49, icon: "🥗", bg: "#dcefe3" },
+      ],
+      ramen: [
+        { name: "Shoyu ramen", desc: "Bouillon soja, oeuf mollet", price: 70, icon: "🍜", bg: "#fde7c7" },
+        { name: "Miso ramen", desc: "Bouillon miso, maïs, nori", price: 72, icon: "🍲", bg: "#f5dcc9" },
+      ],
+      sushi: [
+        { name: "California roll", desc: "8 pièces, surimi, avocat", price: 58, icon: "🍙", bg: "#e4f1e8" },
+        { name: "Spicy tuna roll", desc: "8 pièces, thon épicé", price: 62, icon: "🌶️", bg: "#fbd9d5" },
+      ],
+      boissons: [
+        { name: "Thé vert glacé", desc: "50 cl, sans sucre ajouté", price: 18, icon: "🍵", bg: "#e4f1e8" },
+        { name: "Limonade yuzu", desc: "33 cl, maison", price: 22, icon: "🍋", bg: "#fff3b8" },
+      ],
+    };
+    const TITLES = { bowls: "Bowls", ramen: "Ramen", sushi: "Sushi", boissons: "Boissons" };
+    const cart = {};
+    const list = document.getElementById("list");
+
+    function render(cat) {
+      document.getElementById("cat-title").textContent = TITLES[cat];
+      list.innerHTML = MENU[cat].map((d, i) => `
+        <li class="item">
+          <div class="dish" style="background:${d.bg}">${d.icon}</div>
+          <div><b>${d.name}</b><small>${d.desc}</small><span class="price">${d.price} DH</span></div>
+          <button class="add" data-key="${cat}-${i}" aria-label="Ajouter ${d.name}">+</button>
+        </li>`).join("");
+    }
+    function update() {
+      let count = 0, total = 0;
+      for (const [key, qty] of Object.entries(cart)) {
+        const [cat, i] = key.split("-");
+        count += qty; total += qty * MENU[cat][i].price;
+      }
+      document.getElementById("count").textContent = count;
+      document.getElementById("total").textContent = `${total} DH`;
+    }
+    list.addEventListener("click", (e) => {
+      const key = e.target.dataset.key;
+      if (!key) return;
+      cart[key] = (cart[key] || 0) + 1;
+      update();
+    });
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const cat = e.target.dataset.cat;
+      if (!cat) return;
+      document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.target)));
+      render(cat);
+    });
+    document.getElementById("order").addEventListener("click", () => {
+      if (!Object.keys(cart).length) return alert("Ajoutez un plat à votre panier.");
+      alert("Démonstration : la commande n'est pas envoyée.");
+    });
+    render("bowls");
+  </script>
+</body>
+</html>
