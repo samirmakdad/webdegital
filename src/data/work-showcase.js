@@ -63,19 +63,6 @@ const PROJECTS = [
       ar: ["قالب موقع مطعم · عرض توضيحي", ["قائمة الطعام", "حجز الطاولات", "تصميم متجاوب"]],
     },
   },
-  {
-    id: "impact",
-    name: "Impact",
-    demo: true,
-    cover: "projects/impact/accueil.jpg",
-    shots: ["projects/impact/hero.png", "projects/impact/services.png", "projects/impact/tarifs.png", "projects/impact/a-propos.png"],
-    note: { fr: "Modèle de site (template) présenté à titre de démonstration, non réalisé par l'agence.", en: "Website template shown as a demo, not built by the agency.", ar: "قالب موقع معروض كعرض توضيحي، وليس من إنجاز الوكالة." },
-    text: {
-      fr: ["Modèle de site vitrine · Démonstration", ["Page d'accueil", "Services", "Design responsive"]],
-      en: ["Company website template · Demo", ["Homepage", "Services", "Responsive design"]],
-      ar: ["قالب موقع شركة · عرض توضيحي", ["الصفحة الرئيسية", "الخدمات", "تصميم متجاوب"]],
-    },
-  },
 ];
 
 const NOTE = {
