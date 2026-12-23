@@ -398,7 +398,7 @@ fieldset { border: 0; padding: 0; }
   .demo__stage { height: 420px; }
   .demo__bar button { padding-inline: 0.8rem; }
   .demo__sizes svg { display: none; }
-  .footer__rights { text-align: start; padding-inline: 1.25rem 5.5rem; }
+  .footer__rights { text-align: start; padding-inline: 1.25rem; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
