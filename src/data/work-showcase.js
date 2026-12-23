@@ -67,6 +67,7 @@ const PROJECTS = [
     id: "yuzu-bowl",
     name: "Yuzu Bowl",
     demo: true,
+    link: "demos/yuzu-bowl/index.html",
     cover: "projects/yuzu-bowl/bowls.jpg",
     shots: ["projects/yuzu-bowl/bowls.jpg", "projects/yuzu-bowl/ramen.jpg"],
     note: {
@@ -104,7 +105,7 @@ export function workShowcase(lang, view, soon) {
   <dialog id="pj-${p.id}" class="project__dialog" aria-label="${p.name}">
     <div class="project__dhead"><b>${p.name}</b><small>${cat}</small><button type="button" data-close>${CLOSE[lang] ?? CLOSE.fr} ✕</button></div>
     ${p.shots.map((s) => `<img src="${s}" alt="${p.name}" loading="lazy" width="1200" height="750">`).join("")}
-    <p class="project__note">${(p.note && (p.note[lang] ?? p.note.fr)) || note}</p>
+    <p class="project__note">${(p.note && (p.note[lang] ?? p.note.fr)) || note}${p.link ? ` <a href="${p.link}" target="_blank" rel="noopener">Ouvrir la démo ↗</a>` : ""}</p>
   </dialog>
 </li>`;
   });
