@@ -30,6 +30,8 @@
     .item { display: grid; grid-template-columns: 62px 1fr auto; gap: 12px; align-items: center; background: var(--card); border-radius: 16px; padding: 10px; border: 1px solid #efe8dc; }
     .dish { width: 62px; height: 62px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
     .item b { display: block; }
+    .dish { overflow: hidden; display: block; flex: none; }
+    .dish img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
     .item small { color: var(--soft); }
     .price { display: block; margin-top: 4px; font-weight: 800; color: var(--red); }
     .add { width: 38px; height: 38px; border-radius: 12px; border: 0; background: var(--gold); font-size: 20px; font-weight: 800; cursor: pointer; }
@@ -63,6 +65,7 @@
     <div class="search">Rechercher un plat…</div>
     <h2 id="cat-title">Bowls</h2>
     <ul class="list" id="list"></ul>
+    <footer style="padding:18px;font-size:12px;color:var(--soft)">Photos : Unsplash (licence gratuite). Auteurs : Derek Duran, Cinsa, Cceee, His_and, Dimaspros, Mahmoud Fawzy, Fads Photo. Nom, plats et prix fictifs.</footer>
   </main>
 
   <div class="bar">
@@ -73,17 +76,17 @@
   <script>
     const MENU = {
       bowls: [
-        { name: "Bowl saumon yuzu", desc: "Riz, saumon, avocat, edamame", price: 65, icon: "🍣", bg: "#fde2d6" },
-        { name: "Bowl poulet teriyaki", desc: "Riz, poulet, légumes sautés", price: 55, icon: "🍗", bg: "#f6e6b8" },
-        { name: "Bowl tofu croustillant", desc: "Quinoa, tofu, sauce sésame", price: 49, icon: "🥗", bg: "#dcefe3" },
+        { name: "Bowl saumon yuzu", desc: "Riz, saumon, avocat, edamame", price: 65, icon: "🍣", bg: "#fde2d6", img: "img/saumon.jpg" },
+        { name: "Bowl poulet teriyaki", desc: "Riz, poulet, légumes sautés", price: 55, icon: "🍗", bg: "#f6e6b8", img: "img/teriyaki.jpg" },
+        { name: "Bowl tofu croustillant", desc: "Quinoa, tofu, sauce sésame", price: 49, icon: "🥗", bg: "#dcefe3", img: "img/tofu.jpg" },
       ],
       ramen: [
-        { name: "Shoyu ramen", desc: "Bouillon soja, oeuf mollet", price: 70, icon: "🍜", bg: "#fde7c7" },
-        { name: "Miso ramen", desc: "Bouillon miso, maïs, nori", price: 72, icon: "🍲", bg: "#f5dcc9" },
+        { name: "Shoyu ramen", desc: "Bouillon soja, oeuf mollet", price: 70, icon: "🍜", bg: "#fde7c7", img: "img/shoyu.jpg" },
+        { name: "Miso ramen", desc: "Bouillon miso, maïs, nori", price: 72, icon: "🍲", bg: "#f5dcc9", img: "img/miso.jpg" },
       ],
       sushi: [
-        { name: "California roll", desc: "8 pièces, surimi, avocat", price: 58, icon: "🍙", bg: "#e4f1e8" },
-        { name: "Spicy tuna roll", desc: "8 pièces, thon épicé", price: 62, icon: "🌶️", bg: "#fbd9d5" },
+        { name: "California roll", desc: "8 pièces, surimi, avocat", price: 58, icon: "🍙", bg: "#e4f1e8", img: "img/california.jpg" },
+        { name: "Spicy tuna roll", desc: "8 pièces, thon épicé", price: 62, icon: "🌶️", bg: "#fbd9d5", img: "img/tuna.jpg" },
       ],
       boissons: [
         { name: "Thé vert glacé", desc: "50 cl, sans sucre ajouté", price: 18, icon: "🍵", bg: "#e4f1e8" },
@@ -98,7 +101,7 @@
       document.getElementById("cat-title").textContent = TITLES[cat];
       list.innerHTML = MENU[cat].map((d, i) => `
         <li class="item">
-          <div class="dish" style="background:${d.bg}">${d.icon}</div>
+          <div class="dish" style="background:${d.bg}">${d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy">` : d.icon}</div>
           <div><b>${d.name}</b><small>${d.desc}</small><span class="price">${d.price} DH</span></div>
           <button class="add" data-key="${cat}-${i}" aria-label="Ajouter ${d.name}">+</button>
         </li>`).join("");
