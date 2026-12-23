@@ -879,7 +879,7 @@ body { overflow-x: clip; }
 .project__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
 .project__tags i { padding: .3rem .7rem; border-radius: 999px; background: #eef2ff; font-size: .8rem; font-style: normal; font-weight: 600; }
 .project__cta { margin-top: auto; font-weight: 700; color: #3f6ff0; }
-.project__dialog { width: min(1100px, 94vw); max-height: 90vh; padding: 0 1.2rem 1.2rem; border: 0; border-radius: 20px; background: var(--white); color: var(--navy); }
+.project__dialog { margin: auto; width: min(1100px, 94vw); max-height: 90vh; padding: 0 1.2rem 1.2rem; border: 0; border-radius: 20px; background: var(--white); color: var(--navy); }
 .project__dialog::backdrop { background: #12203fcc; }
 .project__dialog[open] { animation: langs-in .2s ease-out; }
 .project__dhead { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; padding-block: 1rem; background: var(--white); }
