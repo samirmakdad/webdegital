@@ -286,9 +286,7 @@
     "faq_chips": {
       "delay": "Délai de réalisation",
       "payment": "Paiement",
-      "domain": "Domaine & hébergement",
-      "maintenance": "Maintenance",
-      "ownership": "Propriété du site"
+      "maintenance": "Maintenance"
     },
     "payment": "Les modalités de paiement se décident ensemble, selon le projet (avance, paiement en plusieurs fois…), et sont écrites dans le contrat.",
     "domain": "Le nom de domaine et l'hébergement sont inclus dans le projet, et leur prix est précisé dans le contrat. Le domaine est enregistré au nom du propriétaire du projet.",

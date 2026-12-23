@@ -18,7 +18,7 @@ function Conversation({ onClose, onRequest }) {
   const c = t.chat;
   const form = t.contact.form;
 
-  const menu = ["services", "ai", "price", "quote", "work", "meeting", "faq", "contact"].map((intent) => ({ label: c.menu[intent], intent }));
+  const menu = ["services", "ai", "price", "quote", "contact"].map((intent) => ({ label: c.menu[intent], intent }));
   const [messages, setMessages] = useState([{ from: "bot", text: c.hello }]);
   const [chips, setChips] = useState(menu);
   const [step, setStep] = useState(null); // devis : null | type | need | budget

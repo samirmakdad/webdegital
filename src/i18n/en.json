@@ -286,9 +286,7 @@
     "faq_chips": {
       "delay": "Project timeline",
       "payment": "Payment",
-      "domain": "Domain & hosting",
-      "maintenance": "Maintenance",
-      "ownership": "Website ownership"
+      "maintenance": "Maintenance"
     },
     "payment": "Payment terms are agreed together depending on the project (deposit, payment in several instalments…) and written in the contract.",
     "domain": "The domain name and hosting are included in the project, and their price is stated in the contract. The domain is registered in the project owner's name.",
