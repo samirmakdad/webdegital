@@ -6,8 +6,11 @@ import ar from "./ar.json";
 
 const dictionaries = { fr, en, ar };
 
+// Adresses : / (français), /en et /ar.
+const pathLang = () => location.pathname.replace(/\W/g, "");
 const initialLang = () => {
   try {
+    if (dictionaries[pathLang()]) return pathLang();
     const saved = localStorage.getItem("lang");
     return dictionaries[saved] ? saved : "fr";
   } catch {
@@ -15,12 +18,13 @@ const initialLang = () => {
   }
 };
 
-export function LangProvider({ children }) {
-  const [lang, setLang] = useState(initialLang);
+export function LangProvider({ children, lang: fixed }) {
+  const [lang, setLang] = useState(fixed ?? initialLang);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    if (pathLang() && pathLang() !== lang) history.replaceState(null, "", (lang === "fr" ? "/" : `/${lang}`) + location.hash);
     try {
       localStorage.setItem("lang", lang);
     } catch {
