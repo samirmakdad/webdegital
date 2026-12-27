@@ -4,6 +4,7 @@ export const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace
 const json = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 const css = `
+.sp-sec p+p{margin-top:.9rem}
 .sp-nav{display:flex;gap:1.6rem}.sp-nav a{text-decoration:none;font-weight:550}.sp-nav a:hover{text-decoration:underline;text-underline-offset:.4em}
 .sp-top{padding-block:clamp(2rem,5vw,4rem) clamp(2.5rem,6vw,5rem)}
 .sp-crumb{font-size:.95rem;color:var(--slate);margin-bottom:1.5rem}
