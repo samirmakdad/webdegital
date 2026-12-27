@@ -1,0 +1,149 @@
+/*
+  Pages de services et de métiers (en français), une adresse par page : webdegital.com/<slug>
+  prerender.mjs en fait des pages HTML et les ajoute au sitemap.
+  sections : [titre, [paragraphes], [points de la liste]]
+*/
+export const pages = [
+  {
+    slug: "creation-site-web-casablanca",
+    nav: "Création de site web",
+    title: "Création de site web à Casablanca | webdegital",
+    description: "Agence de création de sites web à Casablanca : site vitrine, landing page ou site d'entreprise, sur mesure, en français, arabe et anglais. Devis gratuit.",
+    h1: "Création de site web à Casablanca",
+    lead: "Un site clair, rapide et à votre image, pour que vos clients vous trouvent, vous comprennent et vous contactent.",
+    image: ["elite-drive-accueil.webp", "Exemple de site web avec réservation en ligne (démonstration)"],
+    sections: [
+      ["Quel site pour votre activité ?", ["Nous partons de votre objectif : présenter votre entreprise, recevoir des demandes ou lancer une offre. Le format du site en découle."], ["Site vitrine : vos services, vos réalisations et vos coordonnées", "Landing page : une seule page pour une offre ou une campagne", "Site d'entreprise : plusieurs pages, plusieurs langues", "Refonte : reprendre un site ancien, lent ou difficile à lire sur téléphone"]],
+      ["Ce qui est compris dans le projet", ["Le nom de domaine et l'hébergement sont inclus dans le projet. Le domaine est enregistré à votre nom et vous êtes propriétaire du site."], ["Design sur mesure, adapté au téléphone", "Formulaire de contact et bouton WhatsApp", "Français, arabe et anglais si besoin", "Bases du référencement : titres, vitesse, données structurées", "Maintenance gratuite, dont la fréquence est fixée dans le contrat"]],
+      ["Comment se déroule le projet ?", ["Nous échangeons d'abord par appel, en visio ou chez vous. Vous recevez un devis gratuit, puis nous préparons le design, le développement et la mise en ligne. Comptez au moins 1 mois selon les fonctionnalités."]],
+    ],
+    faq: [
+      ["Combien coûte un site web au Maroc ?", "Le prix dépend du nombre de pages, des langues et des fonctionnalités. Décrivez votre besoin et vous recevez un devis gratuit et détaillé."],
+      ["Puis-je modifier mon site moi-même ?", "Oui, si vous le souhaitez nous prévoyons un espace d'administration pour changer les textes, les photos ou les produits."],
+      ["Travaillez-vous seulement à Casablanca ?", "Non. Nous sommes basés à Casablanca et travaillons à distance avec des clients dans tout le Maroc et en France."],
+    ],
+  },
+  {
+    slug: "creation-site-ecommerce-maroc",
+    nav: "Site e-commerce",
+    title: "Création de site e-commerce au Maroc | webdegital",
+    description: "Création de boutique en ligne au Maroc : catalogue, commandes sur WhatsApp ou tableau de bord, paiement à la livraison, gestion de stock. Devis gratuit.",
+    h1: "Création de site e-commerce au Maroc",
+    lead: "Une boutique en ligne simple à utiliser pour vos clients, et simple à gérer pour vous.",
+    image: ["stockpro-dashboard.webp", "Exemple de tableau de bord de gestion de stock (démonstration)"],
+    sections: [
+      ["Vendre en ligne, sans vous compliquer la vie", ["Beaucoup de boutiques vendent d'abord sur Instagram et WhatsApp. Un site e-commerce rassemble les produits, les tailles, les prix et les commandes au même endroit, et répond aux clients même quand vous êtes occupé."], ["Catalogue par catégories, tailles et couleurs", "Panier et commande en quelques étapes", "Commandes reçues dans un tableau de bord ou sur WhatsApp", "Paiement à la livraison, et paiement en ligne selon votre besoin", "Suivi du stock et des ventes"]],
+      ["Un tableau de bord pour gérer la boutique", ["Vous ajoutez un produit, changez un prix ou suivez une commande sans toucher au code. Plusieurs personnes peuvent avoir leur propre accès si votre équipe en a besoin."]],
+      ["Attirer des clients vers la boutique", ["Le site est préparé pour Google : une adresse par produit, des titres clairs et des pages rapides. Nous pouvons aussi gérer vos campagnes sur Google et les réseaux sociaux."]],
+    ],
+    faq: [
+      ["Peut-on garder le paiement à la livraison ?", "Oui. La boutique peut fonctionner uniquement avec le paiement à la livraison, ou le proposer à côté du paiement en ligne."],
+      ["Combien de temps faut-il pour ouvrir la boutique ?", "Comptez au moins 1 mois. Le délai dépend du nombre de produits et des fonctionnalités, et il est fixé dans le contrat."],
+      ["Pouvez-vous relier le site à mon stock ?", "Oui, nous développons aussi des outils de gestion de stock, avec une alerte avant la rupture."],
+    ],
+  },
+  {
+    slug: "application-mobile-maroc",
+    nav: "Application mobile",
+    title: "Développement d'application mobile au Maroc | webdegital",
+    description: "Développement d'applications mobiles Android et iPhone au Maroc : commandes, réservations, fidélité, suivi. Publication sur Google Play et l'App Store.",
+    h1: "Développement d'application mobile au Maroc",
+    lead: "Des applications Android et iPhone pour vos clients ou pour votre équipe.",
+    sections: [
+      ["À quoi peut servir votre application ?", ["Une application est utile quand vos clients ou vos équipes reviennent souvent. Si un site suffit, nous vous le disons."], ["Commandes et livraison", "Réservations et rendez-vous", "Programme de fidélité et notifications", "Suivi des équipes, des visites ou des interventions"]],
+      ["Une seule application pour Android et iPhone", ["Nous pouvons développer une base commune pour les deux systèmes, par exemple avec Flutter. Vous évitez de payer deux développements séparés, et les mises à jour arrivent partout en même temps."]],
+      ["De l'idée à la publication", ["Nous définissons les écrans avec vous, puis nous développons, testons et publions l'application sur Google Play et l'App Store. Un tableau de bord web permet de gérer le contenu et les commandes."]],
+    ],
+    faq: [
+      ["Combien coûte une application mobile ?", "Le prix dépend du nombre d'écrans, des comptes utilisateurs, du paiement et du tableau de bord. Le devis est gratuit."],
+      ["Faut-il un site web avant une application ?", "Pas forcément. Pour beaucoup d'entreprises, un bon site est le premier pas, et l'application vient quand les clients reviennent régulièrement."],
+      ["Qui publie l'application sur les stores ?", "Nous nous en occupons avec vous. Google et Apple demandent un compte développeur, dont nous vous expliquons les conditions."],
+    ],
+  },
+  {
+    slug: "assistant-ia-whatsapp",
+    nav: "Assistant IA WhatsApp",
+    title: "Assistant IA WhatsApp pour entreprise au Maroc | webdegital",
+    description: "Assistant IA sur WhatsApp ou sur votre site : réponses aux questions courantes, commandes et réservations, en darija et en français. Devis gratuit.",
+    h1: "Assistant IA WhatsApp pour votre entreprise",
+    lead: "Il répond aux questions courantes, prend les commandes et les réservations, et vous transmet ce qui demande une personne.",
+    image: ["ia-assistant.webp", "Exemple de tableau de bord d'un assistant IA (données de démonstration)"],
+    sections: [
+      ["Les messages arrivent quand vous êtes fermé", ["Prix, horaires, disponibilité, livraison : les mêmes questions reviennent chaque jour, souvent le soir et le week-end. Un assistant peut y répondre tout de suite, à partir de vos informations."], ["Réponses en darija, en français et en arabe", "Prise de commandes et de réservations", "Transmission à une personne quand c'est nécessaire", "Résumé des demandes dans un tableau de bord"]],
+      ["Un assistant qui reste dans son rôle", ["Nous le préparons avec vos produits, vos prix et vos règles. Une IA peut se tromper : c'est pourquoi nous limitons ses réponses à vos informations, nous la testons avec vous et vous pouvez reprendre la conversation à tout moment."]],
+      ["Sur WhatsApp, sur votre site, ou les deux", ["L'assistant peut fonctionner sur votre site et sur WhatsApp Business. Nous pouvons aussi le relier à votre calendrier, à votre stock ou à votre outil de suivi des clients."]],
+    ],
+    faq: [
+      ["L'assistant comprend-il la darija ?", "Oui, il peut comprendre et répondre en darija, écrite en lettres latines ou arabes. Nous vérifions la qualité avec vos vraies questions avant la mise en service."],
+      ["Dois-je changer de numéro WhatsApp ?", "Cela dépend de votre compte actuel. Nous vérifions avec vous la solution adaptée avant de commencer."],
+      ["Y a-t-il un coût par mois ?", "L'IA et WhatsApp Business peuvent avoir un coût d'utilisation, selon le volume de messages. Il est estimé dans le devis."],
+    ],
+  },
+  {
+    slug: "systeme-de-pointage-maroc",
+    nav: "Système de pointage",
+    title: "Système de pointage des employés au Maroc | webdegital",
+    description: "Système de pointage pour entreprises au Maroc : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie. Démonstration sur demande.",
+    h1: "Système de pointage des employés au Maroc",
+    lead: "Arrivées, départs, retards et heures travaillées, enregistrés automatiquement et prêts pour la paie.",
+    sections: [
+      ["Fini les feuilles à recopier", ["Le pointage sur papier prend du temps et laisse passer des erreurs. Avec notre système, l'employé passe devant la caméra, son heure d'arrivée réelle est enregistrée et le responsable la voit dans son tableau de bord."], ["Pointage par reconnaissance faciale", "Retards, absences et temps de travail", "Suivi par équipe, service ou site", "Rapports prêts pour la paie"]],
+      ["Adapté à votre organisation", ["Horaires fixes, équipes de nuit ou plusieurs sites : les règles sont réglées selon votre fonctionnement. Le système peut être installé dans vos locaux."]],
+      ["Les données de vos employés", ["La reconnaissance faciale utilise des données biométriques, encadrées au Maroc par la loi 09-08. Les démarches auprès de la CNDP et l'information des employés sont à prévoir avant la mise en service. Un autre mode de pointage peut être étudié si vous le préférez."]],
+    ],
+    faq: [
+      ["Peut-on voir une démonstration ?", "Oui, par visio ou dans vos locaux. Écrivez-nous sur WhatsApp pour fixer un rendez-vous."],
+      ["Pour quelle taille d'entreprise ?", "Le système est conçu surtout pour des entreprises de 50 à 150 employés, avec une ou plusieurs caméras. Pour une autre taille, parlons-en."],
+      ["Combien coûte le système ?", "Le prix dépend du nombre d'employés, de sites et de l'installation. Le devis est gratuit."],
+    ],
+  },
+  {
+    slug: "site-web-restaurant",
+    nav: "Site pour restaurant",
+    title: "Création de site web pour restaurant au Maroc | webdegital",
+    description: "Site web pour restaurant, café ou snack au Maroc : menu en ligne avec code QR, réservation, commande sur WhatsApp, en français, arabe et anglais.",
+    h1: "Site web pour restaurant, café et snack",
+    lead: "Votre menu, vos horaires et la réservation au même endroit, à jour et faciles à lire sur téléphone.",
+    image: ["projects/restaurantly/accueil.jpg", "Exemple de site de restaurant"],
+    sections: [
+      ["Ce que cherchent vos clients", ["Avant de venir, un client veut voir le menu, les prix, les photos, l'adresse et les horaires. S'il ne les trouve pas vite, il passe au restaurant suivant."], ["Menu en ligne avec photos et prix, que vous modifiez vous-même", "Code QR à poser sur les tables", "Réservation de table", "Commande envoyée sur WhatsApp ou dans un tableau de bord", "Français, arabe et anglais pour les touristes"]],
+      ["Moins de dépendance aux plateformes", ["Les plateformes de livraison sont utiles, mais elles prennent une commission. Votre propre site permet aussi à vos clients fidèles de commander directement chez vous."]],
+      ["Un assistant pour les réservations", ["Pendant le service, personne n'a le temps de répondre au téléphone. Un assistant sur WhatsApp peut prendre les réservations et vous les transmettre."]],
+    ],
+    faq: [
+      ["Puis-je changer les prix du menu moi-même ?", "Oui, depuis un espace simple. Le changement est visible tout de suite, y compris avec le code QR."],
+      ["Faut-il des photos professionnelles ?", "De bonnes photos aident beaucoup. Nous pouvons commencer avec celles que vous avez déjà."],
+      ["Le site aide-t-il à être visible sur Google Maps ?", "Le site et la fiche Google se complètent. Nous pouvons vous aider à préparer les deux."],
+    ],
+  },
+  {
+    slug: "site-web-salon-de-beaute",
+    nav: "Site pour salon de beauté",
+    title: "Site web pour salon de beauté et spa au Maroc | webdegital",
+    description: "Site web pour salon de beauté, coiffure ou spa au Maroc : prestations, tarifs, galerie et prise de rendez-vous en ligne ou sur WhatsApp. Devis gratuit.",
+    h1: "Site web pour salon de beauté et spa",
+    lead: "Vos prestations, vos tarifs et vos rendez-vous, dans un site aussi soigné que votre salon.",
+    sections: [
+      ["Des rendez-vous sans allers-retours", ["Entre les messages Instagram, WhatsApp et les appels, les rendez-vous se perdent facilement. Votre cliente choisit la prestation, le jour et l'heure, et vous recevez la demande."], ["Liste des prestations avec durée et tarif", "Demande de rendez-vous en ligne ou sur WhatsApp", "Galerie de vos réalisations", "Tableau de bord pour suivre le planning", "Présentation des formations, si vous en proposez"]],
+      ["Une image à la hauteur de votre travail", ["Couleurs, photos, textes : le design est créé pour votre salon, pas repris d'un modèle. Il s'affiche bien sur téléphone, là où vos clientes vous découvrent."]],
+      ["Être trouvée dans votre quartier", ["Nous préparons le site pour les recherches locales et nous pouvons vous aider avec votre fiche Google, vos avis et vos campagnes."]],
+    ],
+    faq: [
+      ["Les clientes peuvent-elles réserver la nuit ou le dimanche ?", "Oui, la demande est envoyée à toute heure. Vous la confirmez, ou elle se confirme automatiquement si vous le souhaitez."],
+      ["J'ai déjà Instagram, ai-je besoin d'un site ?", "Instagram montre votre travail. Le site ajoute les tarifs, les rendez-vous et la visibilité sur Google."],
+      ["Peut-on respecter la vie privée des clientes ?", "Oui. Aucune photo de cliente n'est publiée sans son accord, et vous choisissez ce qui apparaît."],
+    ],
+  },
+];
+
+/** Titres et descriptions de l'accueil dans les autres langues : webdegital.com/en et /ar */
+export const homeMeta = {
+  en: {
+    title: "webdegital – Digital agency and web design in Casablanca",
+    description: "webdegital designs modern, fast websites and integrates useful AI tools for your business: assistants, automation, content. Casablanca, Morocco.",
+  },
+  ar: {
+    title: "webdegital – وكالة رقمية لإنشاء المواقع في الدار البيضاء",
+    description: "تصمم webdegital مواقع حديثة وسريعة وتدمج أدوات الذكاء الاصطناعي المفيدة لشركتك: مساعدون، أتمتة ومحتوى. الدار البيضاء، المغرب.",
+  },
+};

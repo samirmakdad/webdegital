@@ -9,3 +9,7 @@
 .faq h3 { font-size: 1.2rem; line-height: 1.3; }
 .faq details p { padding-bottom: 1.4rem; max-width: 62ch; color: var(--slate); }
 @media (max-width: 860px) { .faq__grid { grid-template-columns: minmax(0, 1fr); } }
+/* Pied de page : liens vers les pages de services */
+.footer__pages { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; padding-top: 1.8rem; }
+.footer__pages a { padding-block: 0.3rem; color: #d3ddf9; text-underline-offset: 0.3em; text-decoration-color: var(--blue); }
+.footer__pages a:hover { color: var(--white); }

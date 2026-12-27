@@ -1,12 +1,16 @@
 /*
-  Après « vite build » : écrit le contenu français de la page dans dist/index.html,
-  pour les moteurs de recherche et les assistants IA qui n'exécutent pas JavaScript.
-  React reprend ensuite la page dans le navigateur. Rien à modifier ici : les textes
-  viennent de src/.
+  Après « vite build » :
+  1. écrit le contenu de l'accueil dans dist/index.html (français), en.html et ar.html,
+     pour les moteurs de recherche et les assistants IA qui n'exécutent pas JavaScript ;
+  2. crée une page par service (textes : src/data/pages.js) ;
+  3. écrit le sitemap.
+  React reprend ensuite l'accueil dans le navigateur.
 */
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { build } from "vite";
+import { esc, servicePage } from "./service-page.mjs";
 
+const SITE = "https://webdegital.com/";
 const out = "node_modules/.prerender";
 await build({ logLevel: "warn", build: { ssr: "src/prerender-entry.jsx", outDir: out, emptyOutDir: true, copyPublicDir: false } });
 
@@ -15,20 +19,49 @@ globalThis.addEventListener ??= () => {};
 globalThis.document ??= { querySelectorAll: () => [], getElementById: () => null };
 globalThis.innerHeight ??= 0;
 
-const { render, faq } = await import(new URL(`./${out}/prerender-entry.js`, import.meta.url));
+const { render, faq, pages, homeMeta } = await import(new URL(`./${out}/prerender-entry.js`, import.meta.url));
 
-const faqPage = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.fr.items.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+const base = await readFile("dist/index.html", "utf8");
+const swap = (html, from, to) => {
+  if (!(from instanceof RegExp ? from.test(html) : html.includes(from))) throw new Error(`dist/index.html : ${from} introuvable`);
+  return html.replace(from, () => to);
 };
+const address = { fr: SITE, en: `${SITE}en`, ar: `${SITE}ar` };
+const alternates = [...Object.entries(address), ["x-default", SITE]].map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}" />`).join("\n    ");
 
-let html = await readFile("dist/index.html", "utf8");
-const empty = '<div id="root"></div>';
-if (!html.includes(empty)) throw new Error("dist/index.html : <div id=\"root\"> introuvable");
-html = html.replace("</head>", () => `<script type="application/ld+json">${JSON.stringify(faqPage)}</script>\n  </head>`);
-html = html.replace(empty, () => `<div id="root">${render()}</div>`);
-await writeFile("dist/index.html", html);
+const homes = {};
+for (const lang of ["fr", "en", "ar"]) {
+  const faqPage = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq[lang].items.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+  };
+  let html = swap(base, "</head>", `  ${alternates}\n    <script type="application/ld+json">${JSON.stringify(faqPage)}</script>\n  </head>`);
+  html = swap(html, '<div id="root"></div>', `<div id="root">${render(lang)}</div>`);
+  if (lang !== "fr") {
+    const { title, description } = homeMeta[lang];
+    html = swap(html, '<html lang="fr">', `<html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}>`);
+    html = swap(html, /<title>.*?<\/title>/, `<title>${esc(title)}</title>`);
+    html = swap(html, /<meta name="description".*?>/, `<meta name="description" content="${esc(description)}" />`);
+    html = swap(html, /<link rel="canonical".*?>/, `<link rel="canonical" href="${address[lang]}" />`);
+    html = swap(html, /<meta property="og:url".*?>/, `<meta property="og:url" content="${address[lang]}" />`);
+    html = swap(html, /<meta property="og:title".*?>/, `<meta property="og:title" content="${esc(title)}" />`);
+    html = swap(html, /<meta property="og:description".*?>/, `<meta property="og:description" content="${esc(description)}" />`);
+  }
+  homes[lang] = html;
+  await writeFile(`dist/${lang === "fr" ? "index" : lang}.html`, html);
+}
+
+const find = (pattern) => homes.fr.match(pattern)?.[1] ?? (() => { throw new Error(`${pattern} introuvable`); })();
+const assets = {
+  stylesheet: find(/<link rel="stylesheet"[^>]*href="([^"]+)"/),
+  logo: find(/src="([^"]*\/logo-(?!light)[^"]+\.png)"/),
+  logoLight: find(/src="([^"]*\/logo-light[^"]*\.png)"/),
+};
+for (const page of pages) await writeFile(`dist/${page.slug}.html`, servicePage(page, pages, assets));
+
+const urls = [...Object.values(address), ...pages.map((p) => SITE + p.slug)];
+await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 await rm(out, { recursive: true, force: true });
-console.log("Contenu écrit dans dist/index.html");
+console.log(`${urls.length} pages écrites dans dist/`);
 process.exit(0);
