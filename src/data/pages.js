@@ -134,6 +134,43 @@ export const pages = [
       ["Peut-on respecter la vie privée des clientes ?", "Oui. Aucune photo de cliente n'est publiée sans son accord, et vous choisissez ce qui apparaît."],
     ],
   },
+  {
+    slug: "prix-site-web-maroc",
+    nav: "Prix et devis",
+    title: "Prix d'un site web au Maroc : budgets et devis | webdegital",
+    description: "Combien coûte un site web ou une application au Maroc ? Les tranches de budget, ce qui fait varier le prix et notre méthode : besoin, cahier des charges, devis gratuit.",
+    h1: "Prix d'un site web au Maroc",
+    lead: "Le prix dépend de votre besoin. Nous l'étudions avec vous, puis vous recevez un cahier des charges et un devis clairs.",
+    sections: [
+      ["Les tranches de budget", ["Chaque projet est différent. Pour vous situer, voici les tranches que nous utilisons dans notre formulaire de contact. Si vous hésitez, choisissez « À discuter »."], ["Moins de 5 000 DH", "De 5 000 à 15 000 DH", "De 15 000 à 30 000 DH", "Plus de 30 000 DH"]],
+      ["Ce qui fait varier le prix", ["Deux sites qui se ressemblent peuvent demander un travail très différent. Voici ce qui compte le plus."], ["Le nombre de pages et de langues", "Les fonctions : réservation, commande, paiement, espace client", "Un tableau de bord et des statistiques", "Une application mobile ou un assistant IA", "Le nombre d'utilisateurs attendus en même temps"]],
+      ["Comment nous préparons votre devis", ["Vous savez ce que vous payez avant de commencer."], ["1. Nous écoutons votre besoin, par appel, en visio ou chez vous", "2. Nous rédigeons le cahier des charges : pages, fonctions, délais", "3. Vous recevez un devis gratuit et détaillé", "4. Le délai, le paiement et la maintenance sont écrits dans le contrat"]],
+    ],
+    faq: [
+      ["Le devis est-il payant ?", "Non, le devis est gratuit."],
+      ["Peut-on payer en plusieurs fois ?", "Oui, les modalités se décident ensemble selon le projet (avance, paiement en plusieurs fois) et sont écrites dans le contrat."],
+      ["Le domaine et l'hébergement sont-ils compris ?", "Oui, ils sont inclus dans le projet et leur prix est précisé dans le contrat."],
+      ["Puis-je commencer petit et ajouter des fonctions plus tard ?", "Oui. Nous pouvons prévoir une première version simple, puis ajouter des fonctions quand vous en avez besoin."],
+    ],
+  },
+  {
+    slug: "exemples-de-projets",
+    nav: "Exemples de projets",
+    title: "Exemples de projets web, applications et IA | webdegital",
+    description: "Trois exemples de projets : un site invisible sur Google, une application qui doit rester en ligne, et une IA qui prépare le travail d'une entreprise.",
+    h1: "Des problèmes concrets, et nos solutions",
+    lead: "Nos clients préfèrent rester discrets. Nous décrivons donc leur problème et notre travail, sans citer leur nom.",
+    sections: [
+      ["Un site qui n'apparaissait nulle part", ["Le problème : l'entreprise avait un site, mais ses clients ne le trouvaient pas sur Google, ni dans les réponses des assistants IA.", "Notre solution : nous avons revu la structure du site pour trois usages, la recherche Google (SEO), les assistants IA (GEO) et les réponses directes (AEO).", "Ce que ça change : les moteurs de recherche et les IA peuvent lire le site, comprendre l'activité et la proposer aux bonnes personnes."], ["Une page par service, avec des titres clairs", "Questions fréquentes et données structurées", "Plan du site envoyé à Google"]],
+      ["Une application qui doit rester en ligne", ["Le problème : quand une application dépend d'un seul serveur, une panne ou trop de visiteurs en même temps suffit à tout arrêter.", "Notre solution : nous avons prévu une architecture avec plusieurs serveurs. Si l'un tombe, un autre prend le relais. Quand beaucoup d'utilisateurs arrivent, par exemple 1 000 en même temps, ils sont répartis entre les serveurs.", "Ce que ça change : l'application est mieux protégée contre les pannes et reste fluide aux heures de pointe."], ["Serveur de secours", "Répartition des utilisateurs entre les serveurs", "Capacité augmentée selon le besoin"]],
+      ["Une IA qui prépare le travail, l'équipe valide", ["Le problème : l'équipe passait ses journées sur des tâches répétitives.", "Notre solution : un modèle d'IA adapté à l'entreprise prépare les tâches. L'équipe garde la main : elle vérifie, corrige et valide.", "Ce que ça change : moins de saisie, plus de temps pour les décisions, et une vue claire de l'activité."], ["Tâches préparées automatiquement", "Validation par une personne avant l'envoi", "Tableau de bord avec statistiques"]],
+    ],
+    faq: [
+      ["Peut-on voir vos projets ?", "Oui. Écrivez-nous sur WhatsApp : nous vous envoyons des liens de projets, avec l'accord des clients concernés."],
+      ["Mon projet restera-t-il confidentiel ?", "Oui, si vous le souhaitez. Nous ne citons pas votre nom sans votre accord."],
+      ["Mon problème ne ressemble pas à ces exemples, que faire ?", "Décrivez-le en quelques lignes. Nous vous disons si nous pouvons vous aider, et comment."],
+    ],
+  },
 ];
 
 /** Titres et descriptions de l'accueil dans les autres langues : webdegital.com/en et /ar */
