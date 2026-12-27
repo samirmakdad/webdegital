@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samirmakdad.github.io/webdegital/sitemap.xml
+Sitemap: https://webdegital.com/sitemap.xml
