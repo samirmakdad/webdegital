@@ -15,4 +15,4 @@ Site en français, anglais et arabe.
 ## Contact
 - Email : contact@webdegital.com
 - Téléphone / WhatsApp : +212 638-711276
-- Site : https://samirmakdad.github.io/webdegital/
+- Site : https://webdegital.com/
