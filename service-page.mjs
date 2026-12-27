@@ -22,7 +22,7 @@ const css = `
 @media(max-width:860px){.sp-nav{display:none}.sp-sec{grid-template-columns:minmax(0,1fr)}}
 `;
 
-export function servicePage(p, all, { stylesheet, logo, logoLight }) {
+export function servicePage(p, all, { preload, stylesheet, logo, logoLight }) {
   const url = SITE + p.slug;
   const wa = `https://wa.me/212638711276?text=${encodeURIComponent(`Bonjour webdegital, je souhaite un devis : ${p.nav}.`)}`;
   const actions = `<div class="actions"><a class="btn btn--navy" href="/#contact">Demander un devis gratuit</a><a class="btn btn--line" href="${esc(wa)}" target="_blank" rel="noreferrer">Discuter sur WhatsApp</a></div>`;
@@ -52,6 +52,7 @@ export function servicePage(p, all, { stylesheet, logo, logoLight }) {
     <meta property="og:image" content="${image}" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    ${preload}
     <link rel="stylesheet" href="${stylesheet}" />
     <style>${css}</style>
     ${json(data)}
