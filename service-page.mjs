@@ -4,6 +4,7 @@ export const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace
 const json = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 const css = `
+.sp-visual{background:#12203f;border-radius:24px;padding:clamp(1.5rem,4vw,3.5rem) clamp(.75rem,4vw,3rem);color:#fff}
 .sp-sec p+p{margin-top:.9rem}
 .sp-nav{display:flex;gap:1.6rem}.sp-nav a{text-decoration:none;font-weight:550}.sp-nav a:hover{text-decoration:underline;text-underline-offset:.4em}
 .sp-top{padding-block:clamp(2rem,5vw,4rem) clamp(2.5rem,6vw,5rem)}
@@ -70,6 +71,7 @@ export function servicePage(p, all, { stylesheet, logo, logoLight }) {
           ${actions}
         </div>
         ${p.image ? `<figure class="sp-img"><img src="/${p.image[0]}" alt="${esc(p.image[1])}" /><figcaption>${esc(p.image[1])}</figcaption></figure>` : ""}
+        ${p.visual ? `<figure class="sp-img"><div class="svc-visual sp-visual" role="img" aria-label="${esc(p.visual[1])}">${p.visual[0]}</div><figcaption>${esc(p.visual[1])}</figcaption></figure>` : ""}
         ${p.sections.map(([h, texts, list]) => `<section class="sp-sec"><h2>${esc(h)}</h2><div>${texts.map((t) => `<p>${esc(t)}</p>`).join("")}${list ? `<ul>${list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div></section>`).join("\n        ")}
         <section class="sp-sec faq"><h2>Questions fréquentes</h2><div>${p.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</div></section>
         <section class="sp-sec"><h2>Parlons de votre projet</h2><div><p>Décrivez votre besoin en quelques lignes. Le devis est gratuit.</p>${actions}</div></section>
