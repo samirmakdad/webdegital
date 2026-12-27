@@ -8,7 +8,7 @@ const dictionaries = { fr, en, ar };
 
 // Adresses : / (français), /en et /ar.
 const pathLang = () => location.pathname.replace(/\W/g, "");
-const initialLang = () => {
+export const initialLang = () => {
   try {
     if (dictionaries[pathLang()]) return pathLang();
     const saved = localStorage.getItem("lang");
