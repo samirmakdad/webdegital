@@ -1,0 +1,8 @@
+{
+  // Hébergement Cloudflare : le site construit (dist/) et une vraie page 404.
+  "name": "webdegital",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
