@@ -6,6 +6,7 @@ import Ai from "./components/Ai.jsx";
 import Work from "./components/Work.jsx";
 import Process from "./components/Process.jsx";
 import Clients from "./components/Clients.jsx";
+import Faq from "./components/Faq.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import Chat from "./components/Chat.jsx";
@@ -24,6 +25,7 @@ export default function App() {
         <Ai onTryChat={() => setChatOpen(true)} />
         <Work />
         <Clients />
+        <Faq />
         <Contact request={request} />
       </main>
       <Footer />
