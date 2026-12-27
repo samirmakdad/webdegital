@@ -11,7 +11,7 @@ const css = `
 .sp-crumb{font-size:.95rem;color:var(--slate);margin-bottom:1.5rem}
 .sp h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1;max-width:15em}
 .sp .actions{margin-top:2rem}
-.sp-img{margin:0 auto clamp(2rem,5vw,4rem)}.sp-img img{width:100%;border-radius:24px;border:1px solid #dfe6fb}.sp-img figcaption{margin-top:.7rem;font-size:.95rem;color:var(--slate)}
+.sp-img{margin:0 auto clamp(2rem,5vw,4rem)}.sp-img>img{width:100%;border-radius:24px;border:1px solid #dfe6fb}.sp-img figcaption{margin-top:.7rem;font-size:.95rem;color:var(--slate)}
 .sp-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.2rem clamp(2rem,6vw,6rem);padding-block:clamp(2rem,4vw,3.5rem);border-top:2px solid var(--blue-pale)}
 .sp-sec h2{font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.1}.sp-sec p{max-width:62ch}
 .sp-sec ul{margin-top:1.2rem;display:grid;gap:.6rem}.sp-sec li{padding-inline-start:1.5rem;position:relative}
