@@ -3,6 +3,8 @@
   prerender.mjs en fait des pages HTML et les ajoute au sitemap.
   sections : [titre, [paragraphes], [points de la liste]]
 */
+import { SERVICE_VISUALS } from "./service-visuals.js";
+
 export const pages = [
   {
     slug: "creation-site-web-casablanca",
@@ -49,6 +51,7 @@ export const pages = [
     description: "Développement d'applications mobiles Android et iPhone au Maroc : commandes, réservations, fidélité, suivi. Publication sur Google Play et l'App Store.",
     h1: "Développement d'application mobile au Maroc",
     lead: "Des applications Android et iPhone pour vos clients ou pour votre équipe.",
+    visual: [SERVICE_VISUALS[6], "Exemple d'application mobile de livraison (démonstration)"],
     sections: [
       ["À quoi peut servir votre application ?", ["Une application est utile quand vos clients ou vos équipes reviennent souvent. Si un site suffit, nous vous le disons."], ["Commandes et livraison", "Réservations et rendez-vous", "Programme de fidélité et notifications", "Suivi des équipes, des visites ou des interventions"]],
       ["Une seule application pour Android et iPhone", ["Nous pouvons développer une base commune pour les deux systèmes, par exemple avec Flutter. Vous évitez de payer deux développements séparés, et les mises à jour arrivent partout en même temps."]],
@@ -86,6 +89,7 @@ export const pages = [
     description: "Système de pointage pour entreprises au Maroc : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie. Démonstration sur demande.",
     h1: "Système de pointage des employés au Maroc",
     lead: "Arrivées, départs, retards et heures travaillées, enregistrés automatiquement et prêts pour la paie.",
+    visual: [SERVICE_VISUALS[8], "Exemple de pointage par reconnaissance faciale (données de démonstration)"],
     sections: [
       ["Fini les feuilles à recopier", ["Le pointage sur papier prend du temps et laisse passer des erreurs. Avec notre système, l'employé passe devant la caméra, son heure d'arrivée réelle est enregistrée et le responsable la voit dans son tableau de bord."], ["Pointage par reconnaissance faciale", "Retards, absences et temps de travail", "Suivi par équipe, service ou site", "Rapports prêts pour la paie"]],
       ["Adapté à votre organisation", ["Horaires fixes, équipes de nuit ou plusieurs sites : les règles sont réglées selon votre fonctionnement. Le système peut être installé dans vos locaux."]],
@@ -123,6 +127,7 @@ export const pages = [
     description: "Site web pour salon de beauté, coiffure ou spa au Maroc : prestations, tarifs, galerie et prise de rendez-vous en ligne ou sur WhatsApp. Devis gratuit.",
     h1: "Site web pour salon de beauté et spa",
     lead: "Vos prestations, vos tarifs et vos rendez-vous, dans un site aussi soigné que votre salon.",
+    visual: [SERVICE_VISUALS[0], "Exemple de site pour un spa, sur ordinateur et téléphone (démonstration)"],
     sections: [
       ["Des rendez-vous sans allers-retours", ["Entre les messages Instagram, WhatsApp et les appels, les rendez-vous se perdent facilement. Votre cliente choisit la prestation, le jour et l'heure, et vous recevez la demande."], ["Liste des prestations avec durée et tarif", "Demande de rendez-vous en ligne ou sur WhatsApp", "Galerie de vos réalisations", "Tableau de bord pour suivre le planning", "Présentation des formations, si vous en proposez"]],
       ["Une image à la hauteur de votre travail", ["Couleurs, photos, textes : le design est créé pour votre salon, pas repris d'un modèle. Il s'affiche bien sur téléphone, là où vos clientes vous découvrent."]],
