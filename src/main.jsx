@@ -1,13 +1,17 @@
-import { createRoot } from "react-dom/client";
-import "@fontsource-variable/bricolage-grotesque/standard.css";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/hanken-grotesk/index.css";
 import "@fontsource-variable/alexandria/index.css";
 import "./styles.css";
 import App from "./App.jsx";
-import { LangProvider } from "./i18n/index.jsx";
+import { LangProvider, initialLang } from "./i18n/index.jsx";
 
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <LangProvider>
     <App />
-  </LangProvider>,
+  </LangProvider>
 );
+// La page arrive déjà écrite (prerender.mjs) : React la reprend telle quelle si elle est dans la bonne langue.
+if (root.firstChild && document.documentElement.lang === initialLang()) hydrateRoot(root, app);
+else createRoot(root).render(app);
