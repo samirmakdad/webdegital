@@ -85,8 +85,8 @@ export const pages = [
   {
     slug: "systeme-de-pointage-maroc",
     nav: "Système de pointage",
-    title: "Système de pointage des employés au Maroc | webdegital",
-    description: "Système de pointage pour entreprises au Maroc : arrivées, départs, retards et heures travaillées, avec des rapports prêts pour la paie. Démonstration sur demande.",
+    title: "Système de pointage par reconnaissance faciale au Maroc | webdegital",
+    description: "Pointage par reconnaissance faciale pour entreprises au Maroc : arrivées, départs, retards et heures travaillées, rapports prêts pour la paie. Démonstration.",
     h1: "Système de pointage des employés au Maroc",
     lead: "Arrivées, départs, retards et heures travaillées, enregistrés automatiquement et prêts pour la paie.",
     visual: [SERVICE_VISUALS[8], "Exemple de pointage par reconnaissance faciale (données de démonstration)"],
@@ -104,8 +104,8 @@ export const pages = [
   {
     slug: "site-web-restaurant",
     nav: "Site pour restaurant",
-    title: "Création de site web pour restaurant au Maroc | webdegital",
-    description: "Site web pour restaurant, café ou snack au Maroc : menu en ligne avec code QR, réservation, commande sur WhatsApp, en français, arabe et anglais.",
+    title: "Site web pour restaurant à Casablanca et au Maroc | webdegital",
+    description: "Site web pour restaurant, café ou snack à Casablanca et partout au Maroc : menu avec code QR, réservation et commande sur WhatsApp. Devis gratuit.",
     h1: "Site web pour restaurant, café et snack",
     lead: "Votre menu, vos horaires et la réservation au même endroit, à jour et faciles à lire sur téléphone.",
     image: ["projects/restaurantly/accueil.jpg", "Exemple de site de restaurant"],
