@@ -10,6 +10,7 @@ import { readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { build } from "vite";
 import { esc, servicePage } from "./service-page.mjs";
 import { shrinkPng } from "./shrink-png.mjs";
+import { iconLinks, svgLink, writeIcons } from "./icons.mjs";
 
 const SITE = "https://webdegital.com/";
 const out = "node_modules/.prerender";
@@ -35,11 +36,12 @@ const preload = (...names) => names.map((name) => {
 }).join("\n    ");
 const latin = preload("bricolage-grotesque-latin-opsz", "hanken-grotesk-latin-wght");
 
-const base = await readFile("dist/index.html", "utf8");
+await writeIcons("dist");
 const swap = (html, from, to) => {
   if (!(from instanceof RegExp ? from.test(html) : html.includes(from))) throw new Error(`dist/index.html : ${from} introuvable`);
   return html.replace(from, () => to);
 };
+const base = swap(await readFile("dist/index.html", "utf8"), svgLink, iconLinks);
 const address = { fr: SITE, en: `${SITE}en`, ar: `${SITE}ar` };
 const alternates = [...Object.entries(address), ["x-default", SITE]].map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}" />`).join("\n    ");
 
@@ -73,7 +75,7 @@ const assets = {
   logo: find(/src="([^"]*\/logo-(?!light)[^"]+\.png)"/),
   logoLight: find(/src="([^"]*\/logo-light[^"]*\.png)"/),
 };
-for (const page of pages) await writeFile(`dist/${page.slug}.html`, servicePage(page, pages, assets));
+for (const page of pages) await writeFile(`dist/${page.slug}.html`, swap(servicePage(page, pages, assets), svgLink, iconLinks));
 
 const urls = [...Object.values(address), ...pages.map((p) => SITE + p.slug)];
 await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);

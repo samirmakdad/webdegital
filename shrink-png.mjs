@@ -2,7 +2,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { crc32, deflateSync, inflateSync } from "node:zlib";
 
-const chunk = (type, data) => {
+export const chunk = (type, data) => {
   const body = Buffer.concat([Buffer.from(type), data]);
   const out = Buffer.alloc(body.length + 8);
   out.writeUInt32BE(data.length);
